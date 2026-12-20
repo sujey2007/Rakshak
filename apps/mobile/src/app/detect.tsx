@@ -3,10 +3,10 @@ import * as Speech from "expo-speech";
 import { useEffect, useRef, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Button, Footer } from "@/components/ui";
+import { Button } from "@/components/ui";
 import { api } from "@/lib/api";
 import { getFix } from "@/lib/location";
-import { useTheme } from "@/lib/theme";
+import { F, useTheme } from "@/lib/theme";
 
 const SECONDS = 15;
 
@@ -45,28 +45,28 @@ export default function Detect() {
 
   const pct = left / SECONDS;
   return (
-    <View style={[s.wrap, { backgroundColor: c.bg, paddingTop: insets.top + 24, paddingBottom: insets.bottom + 16 }]}>
+    <View style={[s.wrap, { backgroundColor: c.brand, paddingTop: insets.top + 24, paddingBottom: insets.bottom + 16 }]}>
       <View style={s.inner}>
-        <Text style={[s.eyebrow, { color: c.brand }]}>{sim ? "SIMULATED IMPACT" : "IMPACT DETECTED"} · {g ?? "?"} g</Text>
-        <Text style={[s.h1, { color: c.text }]}>Are you okay?</Text>
-        <Text style={{ color: c.text2, fontSize: 15, textAlign: "center", marginTop: 8 }}>
+        <View style={s.pill}><Text style={s.eyebrow}>{sim ? "Simulated impact" : "Impact detected"} · {g ?? "?"} g</Text></View>
+        <Text style={s.h1}>Are you okay?</Text>
+        <Text style={{ color: "#fff", opacity: 0.92, fontSize: 17, lineHeight: 24, textAlign: "center", marginTop: -4, fontFamily: F.body }}>
           If you don&apos;t respond, we will alert the ambulance control room with your location.
         </Text>
 
-        <View style={[s.ring, { borderColor: c.border }]}>
-          <View style={[s.fill, { backgroundColor: c.brandSoft, height: `${pct * 100}%` }]} />
-          <Text style={[s.count, { color: c.brand }]}>{sending ? "…" : left}</Text>
-          <Text style={{ color: c.muted, fontSize: 13 }}>{sending ? "Sending" : "seconds"}</Text>
+        <View style={s.ring}>
+          <View style={[s.fill, { height: `${pct * 100}%` }]} />
+          <Text style={s.count}>{sending ? "…" : left}</Text>
+          <Text style={{ color: "#fff", fontSize: 18, fontFamily: F.displaySemi, marginTop: -6 }}>{sending ? "Sending" : "seconds left"}</Text>
         </View>
 
-        {error ? <Text style={{ color: c.warn, textAlign: "center" }}>{error}</Text> : null}
+        {error ? <Text style={{ color: "#fff", textAlign: "center", fontFamily: F.bodyBold }}>{error}</Text> : null}
 
         <View style={{ gap: 10, width: "100%" }}>
-          <Button label="I'm OK, cancel" kind="secondary" disabled={sending} onPress={() => { Speech.stop(); router.back(); }} style={{ minHeight: 56 }} />
-          <Button label="Send help now" kind="danger" loading={sending} onPress={send} style={{ minHeight: 56 }} />
+          <Button label="I'm OK, cancel" kind="secondary" disabled={sending} onPress={() => { Speech.stop(); router.back(); }} color="#16140f" style={{ minHeight: 60, backgroundColor: "#fff", borderColor: "#fff" }} />
+          <Button label="Send help now" kind="primary" loading={sending} onPress={send} color="#fff" style={{ minHeight: 60, backgroundColor: "#16140f", borderColor: "#16140f" }} />
         </View>
       </View>
-      <View style={{ width: "100%", maxWidth: 560, alignSelf: "center", paddingHorizontal: 16 }}><Footer /></View>
+      <Text style={{ color: "#fff", opacity: 0.8, fontSize: 12, textAlign: "center", fontFamily: F.body, paddingHorizontal: 16 }}>Developed by Team Code Titans · Not a substitute for emergency services. In India, call 108.</Text>
     </View>
   );
 }
@@ -74,9 +74,10 @@ export default function Detect() {
 const s = StyleSheet.create({
   wrap: { flex: 1 },
   inner: { flex: 1, width: "100%", maxWidth: 420, alignSelf: "center", alignItems: "center", paddingHorizontal: 20, gap: 18 },
-  eyebrow: { fontSize: 12, fontWeight: "700", letterSpacing: 1 },
-  h1: { fontSize: 32, fontWeight: "800", letterSpacing: -0.5 },
-  ring: { width: 200, height: 200, borderRadius: 100, borderWidth: 2, overflow: "hidden", alignItems: "center", justifyContent: "center", marginVertical: 12 },
-  fill: { position: "absolute", bottom: 0, left: 0, right: 0 },
-  count: { fontSize: 64, fontWeight: "800", fontVariant: ["tabular-nums"] },
+  pill: { backgroundColor: "#ffc21a", borderRadius: 4, paddingHorizontal: 10, paddingVertical: 2 },
+  eyebrow: { fontSize: 17, fontFamily: F.display, color: "#16140f" },
+  h1: { fontSize: 52, fontFamily: F.displayHeavy, color: "#fff", lineHeight: 56 },
+  ring: { width: 220, height: 220, borderRadius: 110, borderWidth: 5, borderColor: "#fff", overflow: "hidden", alignItems: "center", justifyContent: "center", marginVertical: 8 },
+  fill: { position: "absolute", bottom: 0, left: 0, right: 0, backgroundColor: "rgba(255,255,255,0.18)" },
+  count: { fontSize: 110, lineHeight: 116, fontFamily: F.displayHeavy, color: "#fff", fontVariant: ["tabular-nums"] },
 });

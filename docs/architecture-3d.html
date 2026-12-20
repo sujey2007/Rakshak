@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden Hour Copilot · 3D architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700;800&display=swap">
+<meta name="claude:search" content="Interactive 3D architecture diagram of Golden Hour Copilot, a road-crash emergency app. Orbit five stacked tiers (bystander phone, server, on-device knowledge, 108 control room, hospitals) with on-screen joysticks, mouse, keyboard or a game controller, and play a step-by-step story of one crash. Dark asphalt look with road-sign colours.">
+<meta name="description" content="Interactive 3D architecture of Golden Hour Copilot. Developed by Team Code Titans.">
+<style>
+  :root { --bg:#0f0f0e; --panel:rgba(27,27,25,.93); --line:rgba(242,240,233,.13); --text:#f2f0e9; --muted:#a29e94; --accent:#ffc21a; --red:#ff4636; --disp:"Barlow Condensed","Arial Narrow",sans-serif; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:radial-gradient(1200px 700px at 50% 35%, #232220 0%, var(--bg) 72%); color:var(--text);
+    font:14.5px/1.45 Barlow,"Segoe UI",system-ui,sans-serif; overflow:hidden; }
+  canvas { position:fixed; inset:0; width:100vw; height:100vh; display:block; touch-action:none; cursor:grab; }
+  canvas.drag { cursor:grabbing; }
+  canvas.hot { cursor:pointer; }
+  .panel { position:fixed; background:var(--panel); border:1px solid var(--line); border-radius:6px; }
+  header { top:14px; left:14px; width:min(400px, calc(100vw - 28px)); padding:14px 16px; }
+  header { border-top:4px solid var(--red) !important; }
+  header h1 { margin:0; font:800 26px/1.05 var(--disp); }
+  header h1 b { color:var(--accent); }
+  header .by { margin:2px 0 8px; color:var(--muted); font-size:12px; }
+  .legend { display:flex; flex-wrap:wrap; gap:6px 12px; font-size:12px; }
+  .legend span { display:inline-flex; align-items:center; gap:6px; cursor:pointer; opacity:.95; }
+  .legend span:hover { opacity:1; text-decoration:underline; }
+  .legend i { width:10px; height:10px; border-radius:3px; display:inline-block; }
+  .keys { margin-top:8px; color:var(--muted); font-size:11.5px; }
+  .keys kbd { font:11px ui-monospace,Consolas,monospace; padding:0 4px; border:1px solid var(--line); border-radius:4px; color:var(--text); }
+  #info { top:14px; right:14px; width:min(330px, calc(100vw - 28px)); padding:14px 16px; }
+  #info .layer { font:700 15px var(--disp); }
+  #info h2 { margin:0 0 6px; font:800 26px/1.05 var(--disp); }
+  #info p { margin:0 0 8px; color:#cfd7e6; font-size:13px; }
+  #info code { display:inline-block; font:11.5px ui-monospace,Consolas,monospace; color:var(--muted); background:rgba(255,255,255,.05); padding:2px 6px; border-radius:5px; word-break:break-all; }
+  #info .links { margin-top:6px; font-size:12px; color:var(--muted); }
+  #story { left:50%; transform:translateX(-50%); bottom:18px; width:min(640px, calc(100vw - 340px)); min-width:300px; padding:10px 12px; display:flex; align-items:center; gap:10px; }
+  #story .txt { flex:1; min-width:0; }
+  #story .step { font:700 15px var(--disp); color:var(--accent); }
+  #story .cap { font-size:15px; }
+  #story .dots { display:flex; gap:4px; margin-top:6px; }
+  #story .dots b { width:18px; height:4px; background:rgba(255,255,255,.18); }
+  #story .dots b.on { background:var(--accent); }
+  button { font:600 16px var(--disp); color:var(--text); background:rgba(255,255,255,.07); border:1.5px solid var(--line); border-radius:6px; padding:6px 12px; min-height:40px; cursor:pointer; white-space:nowrap; }
+  button:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  button:hover { background:rgba(255,255,255,.14); }
+  button.primary { background:var(--red); color:#fff; border-color:transparent; font-weight:700; }
+  .joy { position:fixed; bottom:22px; width:116px; height:116px; border-radius:50%; background:radial-gradient(circle, rgba(255,255,255,.08), rgba(255,255,255,.03)); border:1px solid var(--line); touch-action:none; user-select:none; }
+  .joy .knob { position:absolute; left:50%; top:50%; width:46px; height:46px; margin:-23px 0 0 -23px; border-radius:50%; background:var(--accent); border:3px solid #16140f; box-shadow:0 4px 14px rgba(0,0,0,.4); pointer-events:none; }
+  .joy .lbl { position:absolute; top:-22px; width:100%; text-align:center; font:700 14px var(--disp); color:var(--muted); pointer-events:none; }
+  .joy .ar { position:absolute; font-size:10px; color:rgba(255,255,255,.35); pointer-events:none; }
+  #joyL { left:22px; } #joyR { right:22px; }
+  #tools { right:154px; bottom:30px; display:flex; flex-direction:column; gap:6px; padding:6px; }
+  #tools button { width:38px; padding:6px 0; }
+  #pad { position:fixed; left:150px; bottom:30px; font-size:11.5px; color:var(--muted); display:none; }
+  @media (max-width: 820px) {
+    #story { width:calc(100vw - 28px); bottom:150px; }
+    #info { top:auto; bottom:270px; max-height:30vh; overflow:auto; }
+    header .keys { display:none; }
+  }
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Interactive 3D architecture diagram"></canvas>
+
+<header class="panel">
+  <h1>Golden Hour Copilot · <b>3D architecture</b></h1>
+  <div class="by">Developed by Team Code Titans: Sujey, Gokul S V, Raghunath Balaji, Balaji</div>
+  <div class="legend" id="legend"></div>
+  <div class="keys">
+    Drag to orbit · right-drag or <kbd>Shift</kbd>+drag to pan · wheel or pinch to zoom · click a block.<br>
+    Joysticks: left orbits, right pans. Game controllers work too.<br>
+    Keys: <kbd>W A S D</kbd>/arrows orbit · <kbd>Q</kbd>/<kbd>E</kbd> zoom · <kbd>N</kbd>/<kbd>P</kbd> story · <kbd>Space</kbd> auto-spin · <kbd>R</kbd> reset
+  </div>
+</header>
+
+<aside id="info" class="panel" aria-live="polite"></aside>
+
+<div id="story" class="panel">
+  <button id="prev" title="Previous step (P)">◀</button>
+  <div class="txt"><div class="step" id="stepNo"></div><div class="cap" id="stepCap"></div><div class="dots" id="dots"></div></div>
+  <button id="next" title="Next step (N)">▶</button>
+  <button id="play" class="primary" title="Play the whole golden hour">▶ Play</button>
+</div>
+
+<div class="joy" id="joyL"><span class="lbl">ORBIT</span><div class="knob"></div></div>
+<div class="joy" id="joyR"><span class="lbl">PAN</span><div class="knob"></div></div>
+<div id="tools" class="panel">
+  <button id="zin" title="Zoom in (E)">＋</button>
+  <button id="zout" title="Zoom out (Q)">－</button>
+  <button id="spin" title="Auto-spin (Space)">⟳</button>
+  <button id="reset" title="Reset view (R)">⌂</button>
+</div>
+<div id="pad">🎮 Controller connected: left stick orbit · right stick pan · triggers zoom · A next step</div>
+
+<script>
+"use strict";
+window.addEventListener("error", (e) => { document.body.dataset.error = String(e.message); });
+
+// ---------------------------------------------------------------- scene data
+const LAYERS = {
+  field:    { name: "Field · bystander app",        sub: "Expo / React Native · Android, iOS, web", color: "#ff4636", c: [-8.8, 0, 0],    size: [4.8, 7.0] },
+  server:   { name: "Server · Next.js 15 API",      sub: "apps/web/src/app/api + src/lib",           color: "#5b8cff", c: [0, 0, 0],       size: [5.0, 7.0] },
+  data:     { name: "Knowledge & on-device AI",     sub: "No patient data leaves the deployment",    color: "#e8e4d8", c: [0, -3.9, 0],    size: [5.0, 7.0] },
+  control:  { name: "108 control room",             sub: "Dashboard · apps/web /dashboard",          color: "#ffc21a", c: [8.8, 0, -2.1],  size: [4.8, 3.9] },
+  hospital: { name: "Ambulance & hospitals",        sub: "Sample district: Chengalpattu, TN",        color: "#35c486", c: [8.8, 0, 2.7],   size: [4.8, 3.2] },
+};
+
+const NODES = [
+  // field
+  { id: "crash",   L: "field", x: -1.2, z: -2.4, h: 0.55, label: "Crash detection", desc: "The accelerometer watches for a spike of 4 g or more. That opens a 15-second “Are you okay?” countdown with voice. If nobody cancels, help is requested automatically.", file: "apps/mobile/src/lib/crash.tsx · app/detect.tsx" },
+  { id: "sos",     L: "field", x:  1.2, z: -2.4, h: 0.75, label: "SOS report", desc: "Three yes/no questions (awake? breathing? heavy bleeding?) set the severity. Unknown answers count as critical. GPS location is sent with the report.", file: "apps/mobile/src/app/report.tsx" },
+  { id: "guide",   L: "field", x: -1.2, z:  0.0, h: 0.65, label: "First-aid cards", desc: "9 vetted cards, each step a verbatim sentence from the WHO-ICRC Basic Emergency Care manual with its PDF page. Bundled in the app, so they work offline.", file: "apps/mobile/src/app/guide.tsx · src/data/cards.json" },
+  { id: "cpr",     L: "field", x:  1.2, z:  0.0, h: 0.6,  label: "CPR coach", desc: "MediaPipe pose tracking in the browser counts compressions, checks the 100–120/min rate, straight arms and hands together, and plays a 110 bpm metronome.", file: "apps/web/src/app/coach · src/lib/cpr.ts" },
+  { id: "offline", L: "field", x: -1.2, z:  2.4, h: 0.45, label: "Zero-network mode", desc: "If the server can't be reached: one tap to call 108, plus a pre-filled SMS with GPS coordinates and a map link. First-aid cards keep working.", file: "apps/mobile/src/app/offline.tsx" },
+  { id: "samaritan", L: "field", x: 1.2, z:  2.4, h: 0.45, label: "Good Samaritan shield", desc: "Plain-language rights under Sec. 134A of the Motor Vehicles Act and the Good Samaritan Rules 2020, plus a timestamped record of the help given.", file: "apps/mobile/src/app/samaritan.tsx" },
+  // server
+  { id: "incidents", L: "server", x: -1.2, z: -2.4, h: 0.9, label: "Incident store", desc: "Creates and updates cases. Each case keeps stage timestamps: detected → aid started → ambulance assigned → transport → arrived. Kept in memory for the demo.", file: "apps/web/src/lib/incidents.ts · api/incidents" },
+  { id: "dispatch",  L: "server", x:  1.2, z: -2.4, h: 0.6, label: "Ambulance assign", desc: "When a case is created, a free ambulance from the district fleet is assigned to it and the clock stage is recorded.", file: "apps/web/src/lib/incidents.ts (assignAmbulance)" },
+  { id: "rag",       L: "server", x: -1.2, z:  0.0, h: 0.8, label: "First-aid answers", desc: "Off-topic check → card match → hybrid search (BM25 + sentence embeddings) → verbatim, cited sentences. Legal or unrelated questions are declined.", file: "apps/web/src/lib/rag.ts · lib/cards.ts · api/ask" },
+  { id: "routing",   L: "server", x:  1.2, z:  0.0, h: 0.8, label: "Trauma routing", desc: "Score = drive minutes + 40-minute penalty if the hospital lacks something the injury needs (+3 per missing item). The lowest score wins, and the choice is explained.", file: "apps/web/src/lib/routing.ts · api/hospitals" },
+  { id: "handover",  L: "server", x:  0.0, z:  2.4, h: 0.55, label: "MIST handover", desc: "Mechanism / Injuries / Signs / Treatment note built from what was reported and done (including CPR), plus a 160-character SMS version.", file: "apps/web/src/lib/handover.ts" },
+  // data
+  { id: "who",   L: "data", x: -1.2, z: -2.4, h: 0.7,  label: "WHO-ICRC BEC manual", desc: "598 passages indexed from the WHO-ICRC Basic Emergency Care PDF, each with its page number. Built by `npm run ingest`.", file: "apps/web/data/index.json · scripts/ingest.ts" },
+  { id: "cards", L: "data", x:  1.2, z: -2.4, h: 0.5,  label: "9 vetted cards", desc: "Bleeding, spine, unresponsive, food/drink, fracture, burns, cold, choking, impaled object. Each step is checked by a unit test against its cited page.", file: "apps/web/data/cards.json" },
+  { id: "emb",   L: "data", x: -1.2, z:  0.0, h: 0.6,  label: "MiniLM embeddings", desc: "all-MiniLM-L6-v2 sentence embeddings via Transformers.js, running locally on the server CPU. Median answer latency is about 11 ms after loading.", file: "apps/web/src/lib/embed.ts" },
+  { id: "bm25",  L: "data", x:  1.2, z:  0.0, h: 0.45, label: "BM25 keyword index", desc: "Classic keyword ranking. Combined with embeddings, and used alone as a fallback if the embedding model is unavailable.", file: "apps/web/src/lib/rag.ts (Retriever)" },
+  { id: "hosp",  L: "data", x: -1.2, z:  2.4, h: 0.55, label: "Hospital capabilities", desc: "6 sample hospitals with CT, trauma surgeon, orthopaedics, blood bank and free ICU beds. Maintained by the District Health Officer in a real deployment.", file: "apps/web/data/hospitals.json" },
+  { id: "llm",   L: "data", x:  1.2, z:  2.4, h: 0.5,  ghost: true, label: "Optional LLM", desc: "Off by default. With GEMINI_API_KEY or OLLAMA_MODEL set, it only rephrases retrieved passages and every step must cite one. Without it, answers are quoted verbatim.", file: "apps/web/src/lib/llm.ts" },
+  // control room
+  { id: "map",   L: "control", x: -1.2, z: -0.9, h: 0.5, label: "Live map", desc: "Every case, ambulance and hospital on OpenStreetMap tiles (Leaflet).", file: "apps/web/src/components/LiveMap.tsx" },
+  { id: "board", L: "control", x:  1.2, z: -0.9, h: 0.7, label: "Golden Hour Board", desc: "Every case on one 60-minute axis with its stages and projected arrival, so the dispatcher sees which patient is running out of time.", file: "apps/web/src/components/GoldenHourBoard.tsx" },
+  { id: "mist",  L: "control", x: -1.2, z:  0.9, h: 0.45, label: "MIST panel", desc: "The handover note for the selected case, ready before the ambulance arrives.", file: "apps/web/src/app/dashboard/page.tsx" },
+  { id: "fleet", L: "control", x:  1.2, z:  0.9, h: 0.45, label: "Fleet & trauma beds", desc: "Ambulance status and trauma bed capacity. The dispatcher marks transport and arrival here.", file: "apps/web/src/app/dashboard/page.tsx" },
+  // hospitals
+  { id: "amb",   L: "hospital", x: -1.4, z: 0.0, h: 0.5, label: "108 ambulance", desc: "The assigned ambulance takes the patient to the recommended hospital.", file: "fleet: A02 · A07 · A11 · A15 · A23 (sample)" },
+  { id: "hgood", L: "hospital", x:  1.2, z: -0.8, h: 0.9, ok: true, label: "Trauma-ready hospital", desc: "Has CT, a trauma surgeon, a blood bank and a free ICU bed, e.g. the District Headquarters Hospital. Chosen even when it is a few minutes further away.", file: "apps/web/data/hospitals.json (H1, H2, H5)" },
+  { id: "hphc",  L: "hospital", x:  1.2, z:  0.9, h: 0.4, bad: true, label: "Nearest PHC", desc: "Closer, but no CT and no trauma surgeon, so the patient would need a second transfer. Routing explains this to the dispatcher instead of silently skipping it.", file: "apps/web/data/hospitals.json (H4)" },
+];
+
+const EDGES = [
+  { id: "e1",  a: "crash", b: "sos", label: "no cancel in 15 s → SOS" },
+  { id: "e2",  a: "sos", b: "incidents", label: "POST /api/incidents" },
+  { id: "e3",  a: "incidents", b: "dispatch", label: "assign ambulance" },
+  { id: "e4",  a: "incidents", b: "routing", label: "GPS + severity" },
+  { id: "e5",  a: "routing", b: "hosp", label: "capabilities" },
+  { id: "e6",  a: "dispatch", b: "amb", label: "dispatch" },
+  { id: "e7",  a: "routing", b: "hgood", label: "recommended", kind: "good" },
+  { id: "e8",  a: "routing", b: "hphc", label: "rejected: 2nd transfer", kind: "bad" },
+  { id: "e9",  a: "guide", b: "rag", label: "POST /api/ask" },
+  { id: "e10", a: "rag", b: "cards", label: "card match" },
+  { id: "e11", a: "rag", b: "emb", label: "embeddings" },
+  { id: "e12", a: "rag", b: "bm25", label: "keywords" },
+  { id: "e13", a: "rag", b: "who", label: "cited passages" },
+  { id: "e14", a: "rag", b: "llm", label: "optional rephrase", kind: "opt" },
+  { id: "e15", a: "cpr", b: "incidents", label: "CPR result (PATCH)" },
+  { id: "e16", a: "incidents", b: "handover", label: "build MIST" },
+  { id: "e17", a: "handover", b: "mist", label: "handover note" },
+  { id: "e18", a: "incidents", b: "board", label: "GET /api/incidents" },
+  { id: "e19", a: "incidents", b: "map", label: "cases on map" },
+  { id: "e20", a: "dispatch", b: "fleet", label: "fleet status" },
+  { id: "e21", a: "amb", b: "hgood", label: "transport", kind: "good" },
+  { id: "e22", a: "offline", b: "map", label: "call 108 + SMS with GPS", kind: "opt" },
+];
+
+const STORY = [
+  { cap: "A crash. The phone feels a spike of 4 g or more and starts a 15-second “Are you okay?” countdown.", edges: ["e1"], focus: "crash" },
+  { cap: "Nobody cancels, or a bystander taps SOS and answers 3 yes/no questions. Severity and GPS go to the server.", edges: ["e2"], focus: "sos" },
+  { cap: "The server opens a case, assigns a free ambulance and checks which hospitals can treat this injury.", edges: ["e3", "e4", "e5", "e6"], focus: "incidents" },
+  { cap: "Routing picks the trauma-ready hospital and explains why the closer PHC would mean a second transfer.", edges: ["e7", "e8"], focus: "routing" },
+  { cap: "Meanwhile the bystander gets first aid: vetted WHO cards, or typed questions answered with cited sentences.", edges: ["e9", "e10", "e11", "e12", "e13"], focus: "rag" },
+  { cap: "If CPR is needed, the camera coach counts compressions and logs the result into the case.", edges: ["e15"], focus: "cpr" },
+  { cap: "The 108 control room sees the case on the 60-minute Golden Hour Board, the map and the fleet panel.", edges: ["e18", "e19", "e20"], focus: "board" },
+  { cap: "A MIST handover note is ready for the hospital before the ambulance arrives.", edges: ["e16", "e17", "e21"], focus: "handover" },
+  { cap: "No network at all? The app offers a 108 call and a pre-filled SMS with GPS. The cards still work offline.", edges: ["e22"], focus: "offline" },
+];
+
+// ---------------------------------------------------------------- helpers
+const $ = (id) => document.getElementById(id);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+const rgba = (hex, a = 1, k = 1) => { const [r, g, b] = rgb(hex); return `rgba(${Math.round(clamp(r * k, 0, 255))},${Math.round(clamp(g * k, 0, 255))},${Math.round(clamp(b * k, 0, 255))},${a})`; };
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+const mul = (a, s) => [a[0] * s, a[1] * s, a[2] * s];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const norm = (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+const LIGHT = norm([0.45, 1, 0.35]);
+const NODE_W = 1.75, NODE_D = 1.3, SLAB = 0.14;
+
+const byId = Object.fromEntries(NODES.map((n) => [n.id, n]));
+for (const n of NODES) {
+  const L = LAYERS[n.L];
+  n.color = n.ok ? "#35c486" : n.bad ? "#ff4636" : L.color;
+  n.pos = [L.c[0] + n.x, L.c[1] + n.h / 2, L.c[2] + n.z];
+  n.top = [n.pos[0], L.c[1] + n.h, n.pos[2]];
+}
+for (const e of EDGES) {
+  const A = byId[e.a].top, B = byId[e.b].top, d = Math.hypot(B[0] - A[0], B[2] - A[2]);
+  const lift = 0.5 + d * 0.16 + Math.max(0, A[1] - B[1]) * 0.15;
+  const dir = sub(B, A);
+  e.p = [A, add(add(A, [0, lift, 0]), mul(dir, 0.25)), add(sub(B, mul(dir, 0.25)), [0, lift, 0]), B];
+  e.len = d + Math.abs(B[1] - A[1]) + lift;
+  e.phase = Math.random();
+}
+const bez = (p, t) => { const u = 1 - t; return [0, 1, 2].map((i) => u * u * u * p[0][i] + 3 * u * u * t * p[1][i] + 3 * u * t * t * p[2][i] + t * t * t * p[3][i]); };
+
+// ---------------------------------------------------------------- camera
+const canvas = $("c"), ctx = canvas.getContext("2d");
+let W = 0, H = 0, DPR = 1;
+const HOME = { tx: 0, ty: -1.3, tz: 0.3, yaw: 0.5, pitch: 0.62, dist: 24, fov: 48 };
+const cam = { ...HOME };
+let basis = null;
+function fitDist() { const asp = W / H; return HOME.dist * Math.max(1, 1.55 / asp); }
+
+function resize() {
+  DPR = Math.min(2, window.devicePixelRatio || 1);
+  W = window.innerWidth; H = window.innerHeight;
+  canvas.width = W * DPR; canvas.height = H * DPR;
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+}
+function updateBasis() {
+  const T = [cam.tx, cam.ty, cam.tz];
+  const C = add(T, mul([Math.cos(cam.pitch) * Math.sin(cam.yaw), Math.sin(cam.pitch), Math.cos(cam.pitch) * Math.cos(cam.yaw)], cam.dist));
+  const f = norm(sub(T, C));
+  const r = norm([-f[2], 0, f[0]]);
+  const u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
+  const focal = (H / 2) / Math.tan((cam.fov * Math.PI) / 360);
+  basis = { C, f, r, u, focal };
+}
+function proj(P) {
+  const d = sub(P, basis.C), z = dot(d, basis.f);
+  if (z < 0.2) return null;
+  return { x: W / 2 + (dot(d, basis.r) * basis.focal) / z, y: H / 2 - (dot(d, basis.u) * basis.focal) / z, z, s: basis.focal / z };
+}
+
+// ---------------------------------------------------------------- drawing
+function boxFaces(c, sx, sy, sz) {
+  const [x, y, z] = c, hx = sx / 2, hy = sy / 2, hz = sz / 2;
+  const v = (i, j, k) => [x + i * hx, y + j * hy, z + k * hz];
+  return [
+    { n: [0, 1, 0],  q: [v(-1, 1, -1), v(1, 1, -1), v(1, 1, 1), v(-1, 1, 1)] },
+    { n: [0, -1, 0], q: [v(-1, -1, -1), v(-1, -1, 1), v(1, -1, 1), v(1, -1, -1)] },
+    { n: [1, 0, 0],  q: [v(1, -1, -1), v(1, -1, 1), v(1, 1, 1), v(1, 1, -1)] },
+    { n: [-1, 0, 0], q: [v(-1, -1, -1), v(-1, 1, -1), v(-1, 1, 1), v(-1, -1, 1)] },
+    { n: [0, 0, 1],  q: [v(-1, -1, 1), v(-1, 1, 1), v(1, 1, 1), v(1, -1, 1)] },
+    { n: [0, 0, -1], q: [v(-1, -1, -1), v(1, -1, -1), v(1, 1, -1), v(-1, 1, -1)] },
+  ];
+}
+function drawBox(c, s, color, alpha, opts = {}) {
+  const faces = boxFaces(c, s[0], s[1], s[2])
+    .filter((F) => dot(F.n, sub(basis.C, F.q[0])) > 0)
+    .map((F) => ({ ...F, pts: F.q.map(proj) }))
+    .filter((F) => F.pts.every(Boolean));
+  for (const F of faces) {
+    const k = 0.42 + 0.62 * Math.max(0, dot(F.n, LIGHT));
+    ctx.beginPath();
+    F.pts.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
+    ctx.closePath();
+    if (!opts.ghost) { ctx.fillStyle = rgba(color, alpha, k); ctx.fill(); }
+    ctx.strokeStyle = rgba(color, Math.min(1, alpha + 0.35), opts.glow ? 1.6 : 1.15);
+    ctx.lineWidth = opts.glow ? 2 : 1;
+    if (opts.ghost) ctx.setLineDash([5, 4]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  return faces;
+}
+
+function pill(text, x, y, size, color, bg, bold = true) {
+  ctx.font = `${bold ? 700 : 500} ${size}px "Barlow Condensed","Arial Narrow",sans-serif`;
+  const w = ctx.measureText(text).width, ph = size * 1.55, pw = w + size * 1.1;
+  ctx.fillStyle = bg;
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(x - pw / 2, y - ph / 2, pw, ph, ph / 2); else ctx.rect(x - pw / 2, y - ph / 2, pw, ph);
+  ctx.fill();
+  ctx.fillStyle = color; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText(text, x, y + 0.5);
+  return { x: x - pw / 2, y: y - ph / 2, w: pw, h: ph };
+}
+
+let hover = null, selected = null, storyIdx = -1;
+let hitboxes = [];
+const activeEdges = () => {
+  if (storyIdx >= 0) return new Set(STORY[storyIdx].edges);
+  const n = selected || hover;
+  if (!n) return null;
+  return new Set(EDGES.filter((e) => e.a === n.id || e.b === n.id).map((e) => e.id));
+};
+const edgeColor = (e) => e.kind === "good" ? "#35c486" : e.kind === "bad" ? "#ff4636" : e.kind === "opt" ? "#a29e94" : "#ffc21a";
+
+function drawGrid() {
+  ctx.lineWidth = 1;
+  const y = LAYERS.data.c[1] - SLAB / 2 - 0.02;
+  for (let i = -14; i <= 14; i += 2) {
+    for (const [a, b] of [[[i, y, -9], [i, y, 9]], [[-14, y, i * 0.64], [14, y, i * 0.64]]]) {
+      const p = proj(a), q = proj(b);
+      if (!p || !q) continue;
+      ctx.strokeStyle = "rgba(242,240,233,0.06)";
+      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+    }
+  }
+  // vertical struts linking server and data tiers
+  const S = LAYERS.server, D = LAYERS.data;
+  for (const [dx, dz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
+    const x = S.c[0] + dx * S.size[0] / 2, z = S.c[2] + dz * S.size[1] / 2;
+    const p = proj([x, S.c[1] - SLAB, z]), q = proj([x, D.c[1], z]);
+    if (!p || !q) continue;
+    ctx.strokeStyle = "rgba(232,228,216,0.25)"; ctx.setLineDash([3, 5]);
+    ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); ctx.setLineDash([]);
+  }
+}
+
+function render(time) {
+  updateBasis();
+  ctx.clearRect(0, 0, W, H);
+  drawGrid();
+  const act = activeEdges();
+  const focusId = (selected || hover || (storyIdx >= 0 && byId[STORY[storyIdx].focus]) || {}).id;
+  const nodeActive = (n) => !act || n.id === focusId || EDGES.some((e) => act.has(e.id) && (e.a === n.id || e.b === n.id));
+
+  // layers (far first), each platform then its blocks
+  const layers = Object.entries(LAYERS).map(([key, L]) => ({ key, L, d: Math.hypot(...sub(L.c, basis.C)) })).sort((a, b) => b.d - a.d);
+  hitboxes = [];
+  for (const { key, L } of layers) {
+    drawBox([L.c[0], L.c[1] - SLAB / 2, L.c[2]], [L.size[0], SLAB, L.size[1]], L.color, 0.16);
+    const nodes = NODES.filter((n) => n.L === key).map((n) => ({ n, d: Math.hypot(...sub(n.pos, basis.C)) })).sort((a, b) => b.d - a.d);
+    for (const { n } of nodes) {
+      const on = nodeActive(n), hot = n === hover || n === selected || n.id === focusId;
+      const lift = hot ? 0.08 * Math.sin(time / 260) + 0.08 : 0;
+      const faces = drawBox([n.pos[0], n.pos[1] + lift, n.pos[2]], [NODE_W, n.h, NODE_D], n.color, n.ghost ? 0.12 : on ? 0.82 : 0.2, { glow: hot, ghost: n.ghost });
+      const pts = faces.flatMap((F) => F.pts);
+      if (pts.length) {
+        const xs = pts.map((p) => p.x), ys = pts.map((p) => p.y);
+        hitboxes.push({ n, x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys), z: proj(n.pos)?.z ?? 1e9 });
+      }
+    }
+  }
+
+  // edges + moving packets
+  for (const e of EDGES) {
+    const on = !act || act.has(e.id);
+    const pts = []; for (let i = 0; i <= 28; i++) { const p = proj(bez(e.p, i / 28)); if (!p) { pts.length = 0; break; } pts.push(p); }
+    if (!pts.length) continue;
+    const col = edgeColor(e);
+    ctx.strokeStyle = rgba(col, on ? (act ? 0.95 : 0.55) : 0.08);
+    ctx.lineWidth = on && act ? 2.6 : 1.6;
+    if (e.kind === "opt" || e.kind === "bad") ctx.setLineDash([6, 5]);
+    ctx.beginPath(); pts.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y))); ctx.stroke(); ctx.setLineDash([]);
+    // arrow head
+    const a = pts[pts.length - 3], b = pts[pts.length - 1], ang = Math.atan2(b.y - a.y, b.x - a.x), hs = 7;
+    ctx.fillStyle = rgba(col, on ? 0.95 : 0.1);
+    ctx.beginPath(); ctx.moveTo(b.x, b.y); ctx.lineTo(b.x - hs * Math.cos(ang - 0.45), b.y - hs * Math.sin(ang - 0.45)); ctx.lineTo(b.x - hs * Math.cos(ang + 0.45), b.y - hs * Math.sin(ang + 0.45)); ctx.closePath(); ctx.fill();
+    if (!on) continue;
+    const count = act ? 3 : 1, speed = act ? 0.55 : 0.22;
+    for (let k = 0; k < count; k++) {
+      const t = ((time / 1000) * speed * (6 / e.len) + e.phase + k / count) % 1;
+      const p = proj(bez(e.p, t));
+      if (!p) continue;
+      const r = clamp(2.2 + p.s * 0.09, 2.5, 6);
+      ctx.shadowColor = col; ctx.shadowBlur = 12;
+      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(p.x, p.y, r * 0.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = rgba(col, 0.9); ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+    if (act) {
+      const m = proj(add(bez(e.p, 0.5), [0, 0.18, 0]));
+      if (m) pill(e.label, m.x, m.y, 14, "#16140f", rgba(col, 0.95));
+    }
+  }
+
+  // layer titles
+  // each tier's title sits on whichever platform edge is lowest on screen, so it never covers the blocks
+  for (const { L } of layers) {
+    const [w, d] = L.size, y = L.c[1] - SLAB;
+    const edges = [[0, d / 2 + 0.5], [0, -d / 2 - 0.5], [w / 2 + 0.5, 0], [-w / 2 - 0.5, 0]]
+      .map(([dx, dz]) => proj([L.c[0] + dx, y, L.c[2] + dz])).filter(Boolean);
+    if (!edges.length) continue;
+    const p = edges.reduce((a, b) => (b.y > a.y ? b : a));
+    const s = clamp(p.s / 34, 0.75, 1.2);
+    pill(L.name, p.x, p.y + 6 * s, 16 * s, "#16140f", rgba(L.color, 0.95));
+  }
+  // node labels
+  for (const n of NODES) {
+    const p = proj([n.top[0], n.top[1] + 0.28, n.top[2]]);
+    if (!p) continue;
+    const on = nodeActive(n), s = clamp(p.s / 36, 0.7, 1.3);
+    const r = pill((n.ghost ? "◌ " : n.ok ? "✓ " : n.bad ? "✗ " : "") + n.label, p.x, p.y, 15 * s, on ? "#f2f0e9" : "rgba(242,240,233,.35)", on ? "rgba(18,18,16,.86)" : "rgba(18,18,16,.4)", true);
+    hitboxes.push({ n, x0: r.x, x1: r.x + r.w, y0: r.y, y1: r.y + r.h, z: p.z - 0.01 });
+  }
+}
+
+// ---------------------------------------------------------------- info panel, legend, story
+function showInfo(n) {
+  if (!n) {
+    $("info").innerHTML = `<div class="layer" style="color:var(--accent)">How to read this</div>
+      <h2>Five tiers, one golden hour</h2>
+      <p>Red is the bystander's phone at the crash. Blue is the server. The pale tier underneath is the knowledge it answers from, all on-device. Yellow is the 108 control room and green is the ambulance and hospitals.</p>
+      <p>Moving yellow dots are data flowing between parts. Click any block for details, or press <b>▶ Play</b> to follow one crash from impact to hospital.</p>
+      <div class="links">Source: github.com/sujey2007/golden-hour_road-safety</div>`;
+    return;
+  }
+  const L = LAYERS[n.L];
+  const ins = EDGES.filter((e) => e.b === n.id).map((e) => `${byId[e.a].label} → <i>${e.label}</i>`);
+  const outs = EDGES.filter((e) => e.a === n.id).map((e) => `<i>${e.label}</i> → ${byId[e.b].label}`);
+  $("info").innerHTML = `<div class="layer" style="color:${L.color}">${L.name} · ${L.sub}</div><h2>${n.label}</h2><p>${n.desc}</p><code>${n.file}</code>
+    ${ins.length ? `<div class="links"><b>In:</b> ${ins.join(" · ")}</div>` : ""}${outs.length ? `<div class="links"><b>Out:</b> ${outs.join(" · ")}</div>` : ""}`;
+}
+$("legend").innerHTML = Object.entries(LAYERS).map(([k, L]) => `<span data-k="${k}"><i style="background:${L.color}"></i>${L.name.split(" · ")[0]}</span>`).join("");
+$("legend").addEventListener("click", (ev) => {
+  const k = ev.target.closest("span")?.dataset.k; if (!k) return;
+  const L = LAYERS[k]; flyTo({ tx: L.c[0], ty: L.c[1], tz: L.c[2], dist: 11 });
+});
+
+$("dots").innerHTML = STORY.map(() => "<b></b>").join("");
+function setStep(i) {
+  storyIdx = i;
+  [...$("dots").children].forEach((d, j) => d.classList.toggle("on", j <= i && i >= 0));
+  if (i < 0) { $("stepNo").textContent = "The golden hour, step by step"; $("stepCap").textContent = "Press ▶ Play to follow one crash from impact to hospital, or step through with ◀ ▶."; showInfo(selected); return; }
+  const s = STORY[i], n = byId[s.focus];
+  $("stepNo").textContent = `Step ${i + 1} of ${STORY.length}`;
+  $("stepCap").textContent = s.cap;
+  selected = null; showInfo(n);
+  flyTo({ tx: n.pos[0] * 0.55, ty: -0.6, tz: n.pos[2] * 0.4, dist: fitDist() * 0.82 });
+}
+let playTimer = null;
+function stopPlay() { clearInterval(playTimer); playTimer = null; $("play").textContent = "▶ Play"; }
+$("play").onclick = () => {
+  if (playTimer) return stopPlay();
+  setStep(0); $("play").textContent = "❚❚ Pause";
+  playTimer = setInterval(() => { if (storyIdx >= STORY.length - 1) { stopPlay(); return; } setStep(storyIdx + 1); }, 4200);
+};
+$("next").onclick = () => { stopPlay(); setStep(Math.min(STORY.length - 1, storyIdx + 1)); };
+$("prev").onclick = () => { stopPlay(); setStep(Math.max(-1, storyIdx - 1)); };
+
+// ---------------------------------------------------------------- camera animation
+let fly = null, lastInput = 0, autoSpin = true;
+function flyTo(t) { fly = { from: { ...cam }, to: { ...cam, ...t }, t0: performance.now(), dur: 900 }; }
+const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+function touched() { lastInput = performance.now(); fly = null; }
+function panBy(dx, dz) {
+  const k = cam.dist / 20;
+  cam.tx += (Math.cos(cam.yaw) * dx + Math.sin(cam.yaw) * dz) * k;
+  cam.tz += (-Math.sin(cam.yaw) * dx + Math.cos(cam.yaw) * dz) * k;
+  cam.tx = clamp(cam.tx, -12, 12); cam.tz = clamp(cam.tz, -9, 9);
+}
+const zoomBy = (f) => { cam.dist = clamp(cam.dist * f, 6, 48); };
+function reset() { stopPlay(); selected = null; setStep(-1); flyTo({ ...HOME, dist: fitDist() }); }
+
+// ---------------------------------------------------------------- input: mouse / touch on canvas
+const pointers = new Map();
+let dragMode = null, downAt = null, pinch0 = null;
+canvas.addEventListener("pointerdown", (e) => {
+  canvas.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  downAt = { x: e.clientX, y: e.clientY };
+  dragMode = e.button === 2 || e.shiftKey ? "pan" : "orbit";
+  if (pointers.size === 2) { const [a, b] = [...pointers.values()]; pinch0 = { d: Math.hypot(a.x - b.x, a.y - b.y), dist: cam.dist }; }
+  canvas.classList.add("drag"); touched();
+});
+canvas.addEventListener("pointermove", (e) => {
+  if (!pointers.has(e.pointerId)) {
+    const h = pick(e.clientX, e.clientY);
+    if (h !== hover) { hover = h; canvas.classList.toggle("hot", !!h); if (!selected && storyIdx < 0) showInfo(h); }
+    return;
+  }
+  const prev = pointers.get(e.pointerId), dx = e.clientX - prev.x, dy = e.clientY - prev.y;
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pointers.size === 2 && pinch0) {
+    const [a, b] = [...pointers.values()];
+    cam.dist = clamp(pinch0.dist * pinch0.d / Math.max(10, Math.hypot(a.x - b.x, a.y - b.y)), 6, 48);
+  } else if (dragMode === "pan") panBy(-dx * 0.03, -dy * 0.03);
+  else { cam.yaw -= dx * 0.006; cam.pitch = clamp(cam.pitch + dy * 0.005, 0.08, 1.45); }
+  touched();
+});
+const up = (e) => {
+  pointers.delete(e.pointerId);
+  if (pointers.size < 2) pinch0 = null;
+  if (!pointers.size) {
+    canvas.classList.remove("drag");
+    if (downAt && Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) < 5) {
+      const n = pick(e.clientX, e.clientY);
+      stopPlay(); storyIdx = -1; setStep(-1);
+      selected = n === selected ? null : n; showInfo(selected);
+      if (selected) flyTo({ tx: selected.pos[0], ty: selected.pos[1], tz: selected.pos[2], dist: Math.min(cam.dist, 14) });
+    }
+    downAt = null;
+  }
+};
+canvas.addEventListener("pointerup", up);
+canvas.addEventListener("pointercancel", up);
+canvas.addEventListener("contextmenu", (e) => e.preventDefault());
+canvas.addEventListener("wheel", (e) => { e.preventDefault(); zoomBy(Math.exp(e.deltaY * 0.0012)); touched(); }, { passive: false });
+function pick(x, y) {
+  let best = null;
+  for (const h of hitboxes) if (x >= h.x0 && x <= h.x1 && y >= h.y0 && y <= h.y1 && (!best || h.z < best.z)) best = h;
+  return best ? best.n : null;
+}
+
+// ---------------------------------------------------------------- input: on-screen joysticks
+function joystick(el) {
+  const knob = el.querySelector(".knob"), st = { x: 0, y: 0, id: null };
+  const set = (e) => {
+    const r = el.getBoundingClientRect(), R = r.width / 2 - 14;
+    let dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+    const m = Math.hypot(dx, dy); if (m > R) { dx *= R / m; dy *= R / m; }
+    st.x = dx / R; st.y = dy / R; knob.style.transform = `translate(${dx}px,${dy}px)`;
+  };
+  el.addEventListener("pointerdown", (e) => { st.id = e.pointerId; el.setPointerCapture(e.pointerId); set(e); touched(); });
+  el.addEventListener("pointermove", (e) => { if (e.pointerId === st.id) set(e); });
+  const end = (e) => { if (e.pointerId !== st.id) return; st.id = null; st.x = st.y = 0; knob.style.transform = ""; };
+  el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end);
+  return st;
+}
+const joyL = joystick($("joyL")), joyR = joystick($("joyR"));
+
+// ---------------------------------------------------------------- input: keyboard + gamepad + buttons
+const keys = new Set();
+window.addEventListener("keydown", (e) => {
+  const k = e.key.toLowerCase();
+  if (k === " ") { autoSpin = !autoSpin; e.preventDefault(); return; }
+  if (k === "r") return reset();
+  if (k === "n") return $("next").onclick();
+  if (k === "p") return $("prev").onclick();
+  if (k === "escape") { selected = null; stopPlay(); setStep(-1); return; }
+  keys.add(k); if (k.startsWith("arrow")) e.preventDefault();
+});
+window.addEventListener("keyup", (e) => keys.delete(e.key.toLowerCase()));
+$("zin").onclick = () => { touched(); flyTo({ dist: clamp(cam.dist * 0.8, 6, 48) }); };
+$("zout").onclick = () => { touched(); flyTo({ dist: clamp(cam.dist * 1.25, 6, 48) }); };
+$("spin").onclick = () => { autoSpin = !autoSpin; };
+$("reset").onclick = reset;
+window.addEventListener("gamepadconnected", () => { $("pad").style.display = "block"; });
+window.addEventListener("gamepaddisconnected", () => { $("pad").style.display = "none"; });
+let padA = false;
+const dz = (v) => (Math.abs(v) < 0.15 ? 0 : v);
+
+// ---------------------------------------------------------------- main loop
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  let ox = joyL.x, oy = joyL.y, px = joyR.x, py = joyR.y, zz = 0;
+  if (keys.has("a") || keys.has("arrowleft")) ox -= 1;
+  if (keys.has("d") || keys.has("arrowright")) ox += 1;
+  if (keys.has("w") || keys.has("arrowup")) oy -= 1;
+  if (keys.has("s") || keys.has("arrowdown")) oy += 1;
+  if (keys.has("q") || keys.has("-")) zz += 1;
+  if (keys.has("e") || keys.has("+") || keys.has("=")) zz -= 1;
+  for (const g of (navigator.getGamepads ? navigator.getGamepads() : [])) {
+    if (!g) continue;
+    ox += dz(g.axes[0] || 0); oy += dz(g.axes[1] || 0); px += dz(g.axes[2] || 0); py += dz(g.axes[3] || 0);
+    zz += (g.buttons[6]?.value || 0) - (g.buttons[7]?.value || 0);
+    const a = !!g.buttons[0]?.pressed; if (a && !padA) $("next").onclick(); padA = a;
+  }
+  if (ox || oy || px || py || zz) {
+    touched();
+    cam.yaw += ox * 1.6 * dt;
+    cam.pitch = clamp(cam.pitch - oy * 1.1 * dt, 0.08, 1.45);
+    panBy(px * 9 * dt, py * 9 * dt);
+    zoomBy(Math.exp(zz * 1.2 * dt));
+  }
+  if (fly) {
+    const t = Math.min(1, (now - fly.t0) / fly.dur), k = ease(t);
+    for (const key of ["tx", "ty", "tz", "dist", "pitch"]) cam[key] = fly.from[key] + (fly.to[key] - fly.from[key]) * k;
+    if (t >= 1) fly = null;
+  } else if (autoSpin && !pointers.size && now - lastInput > 3500 && !selected) {
+    cam.yaw += 0.07 * dt;
+  }
+  render(now);
+  if (!document.body.dataset.ready) document.body.dataset.ready = "1";
+  requestAnimationFrame(frame);
+}
+
+window.addEventListener("resize", resize);
+resize();
+cam.dist = fitDist();
+setStep(-1);
+showInfo(null);
+const q = new URLSearchParams(location.search);
+if (q.has("step")) setStep(clamp(+q.get("step") - 1, 0, STORY.length - 1));
+if (q.has("still")) { autoSpin = false; fly = null; if (q.has("step")) { const n = byId[STORY[storyIdx].focus]; Object.assign(cam, { tx: n.pos[0] * 0.55, ty: -0.6, tz: n.pos[2] * 0.4, dist: fitDist() * 0.82 }); } }
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

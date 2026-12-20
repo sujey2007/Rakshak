@@ -1,54 +1,79 @@
+/*
+ * Visual language: Indian road signage and 108 ambulance livery.
+ * Signal red = emergency, road-sign yellow = the golden-hour clock, highway green = patient in care.
+ * Day theme is clean white concrete; night theme is the same signs on asphalt.
+ */
 :root,
 [data-theme="light"] {
-  --bg: #f6f7f9;
+  --bg: #efeee9;
   --surface: #ffffff;
-  --surface-2: #f1f3f6;
-  --border: #e3e6eb;
-  --border-strong: #cfd4dc;
-  --text: #121826;
-  --text-2: #4a5263;
-  --muted: #747c8c;
-  --brand: #c8102e;
-  --brand-soft: #fdecee;
-  --accent: #1d4ed8;
-  --accent-soft: #e8eefc;
-  --ok: #12805c;
-  --ok-soft: #e5f4ee;
-  --warn: #b25e09;
-  --warn-soft: #fdf1e2;
-  --crit: #c8102e;
-  --crit-soft: #fdecee;
-  --stage-detect: #64748b;
-  --stage-aid: #d97706;
-  --stage-transport: #2563eb;
-  --stage-care: #059669;
-  --shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --surface-2: #f5f4f0;
+  --border: #dedbd2;
+  --border-strong: #c4c0b5;
+  --text: #16140f;
+  --text-2: #45423a;
+  --muted: #77736a;
+  --brand: #d7261e;
+  --brand-ink: #ffffff;
+  --brand-soft: #fbe5e2;
+  --sign: #ffc21a;
+  --sign-ink: #16140f;
+  --sign-soft: #fff3cc;
+  --accent: #1a56c4;
+  --accent-soft: #e4ecfb;
+  --ok: #0d7a4c;
+  --ok-soft: #e0f1e8;
+  --warn: #b86a00;
+  --warn-soft: #fdf0d8;
+  --crit: #d7261e;
+  --crit-soft: #fbe5e2;
+  --stage-detect: #8f8b81;
+  --stage-aid: #f2b100;
+  --stage-transport: #1a56c4;
+  --stage-care: #0d7a4c;
+  --asphalt: #2b2a27;
+  --sky-1: #ffad1f;
+  --sky-2: #ffe6a3;
+  --hill-1: #f0b45a;
+  --hill-2: #d98a3c;
+  --verge: #8a9a3f;
+  --shadow: 0 1px 0 rgba(22, 20, 15, 0.04), 0 8px 24px -16px rgba(22, 20, 15, 0.25);
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --bg: #0e1116;
-  --surface: #161a21;
-  --surface-2: #1d222b;
-  --border: #272d38;
-  --border-strong: #363e4b;
-  --text: #e8ebf0;
-  --text-2: #b3bac6;
-  --muted: #8790a0;
-  --brand: #f0475f;
-  --brand-soft: #3a1820;
-  --accent: #6b9cff;
-  --accent-soft: #1a2540;
-  --ok: #3cc08f;
-  --ok-soft: #133027;
-  --warn: #f0a243;
-  --warn-soft: #36270f;
-  --crit: #f0475f;
-  --crit-soft: #3a1820;
-  --stage-detect: #8a96a8;
-  --stage-aid: #f59e0b;
-  --stage-transport: #5b8dff;
-  --stage-care: #34d399;
+  --bg: #121210;
+  --surface: #1b1b19;
+  --surface-2: #232320;
+  --border: #31302c;
+  --border-strong: #45433d;
+  --text: #f2f0e9;
+  --text-2: #c4c0b5;
+  --muted: #96928a;
+  --brand: #ff4636;
+  --brand-ink: #ffffff;
+  --brand-soft: #3a1714;
+  --sign: #ffc21a;
+  --sign-ink: #16140f;
+  --sign-soft: #3a2f0d;
+  --accent: #6d9bff;
+  --accent-soft: #1a2440;
+  --ok: #35c486;
+  --ok-soft: #11301f;
+  --warn: #ffb02e;
+  --warn-soft: #3a2a0c;
+  --crit: #ff4636;
+  --crit-soft: #3a1714;
+  --stage-detect: #77736a;
+  --stage-aid: #ffc21a;
+  --stage-transport: #5b8cff;
+  --stage-care: #35c486;
+  --asphalt: #0b0b0a;
+  --sky-1: #1c2236;
+  --sky-2: #a9482c;
+  --hill-1: #4a3030;
+  --hill-2: #261d1c;
+  --verge: #2f3a1d;
   --shadow: none;
   color-scheme: dark;
 }
@@ -56,56 +81,72 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { background: var(--bg); color: var(--text); }
 body {
-  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-  font-size: 14px; line-height: 1.45; -webkit-font-smoothing: antialiased;
+  font-family: var(--font-body), "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased;
 }
+h1, h2, h3, .display { font-family: var(--font-display), "Arial Narrow", "Segoe UI", sans-serif; letter-spacing: 0; }
 a { color: var(--accent); text-decoration: none; }
 button { font: inherit; cursor: pointer; }
-.mono { font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace; font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 3px solid var(--sign); outline-offset: 2px; }
+/* Times and IDs: condensed signage figures, all the same width so clocks don't jitter. */
+.mono { font-family: var(--font-display), "Arial Narrow", sans-serif; font-variant-numeric: tabular-nums; font-weight: 600; letter-spacing: 0.01em; }
 .num { font-variant-numeric: tabular-nums; }
 .muted { color: var(--muted); }
 
-.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow); }
-.card-h { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
-.card-h h2 { font-size: 13.5px; font-weight: 600; }
-.card-h .sub { color: var(--muted); font-size: 12.5px; }
+/* Road lane marking used under top bars and as section dividers. */
+.lane { height: 4px; background: repeating-linear-gradient(90deg, var(--sign) 0 34px, transparent 34px 56px); }
+
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; box-shadow: var(--shadow); }
+.card-h { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+.card-h h2 { font-size: 19px; font-weight: 700; line-height: 1.1; }
+.card-h .sub { color: var(--muted); font-size: 13px; }
 .card-h .right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.card-h svg { color: var(--brand); }
 
-.btn { border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); border-radius: 7px;
-  padding: 6px 12px; font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; }
+.btn { border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--text); border-radius: 6px;
+  min-height: 38px; padding: 6px 14px; font-family: var(--font-display), sans-serif; font-size: 16px; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 7px; transition: transform 0.08s, background 0.15s; }
 .btn:hover { background: var(--surface-2); }
-.btn.primary { background: var(--text); color: var(--surface); border-color: var(--text); }
-.btn.danger { background: var(--brand); color: #fff; border-color: var(--brand); }
-.btn.sm { padding: 4px 9px; font-size: 12px; }
-.icon-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text-2); width: 32px; height: 32px;
-  border-radius: 7px; display: inline-grid; place-items: center; }
-.icon-btn:hover { background: var(--surface-2); }
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+.btn.primary:hover { opacity: 0.9; }
+.btn.danger { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+.btn.danger:hover { filter: brightness(1.05); }
+.btn.sm { min-height: 30px; padding: 3px 10px; font-size: 14px; }
+.icon-btn { border: 1.5px solid var(--border); background: var(--surface); color: var(--text-2); width: 38px; height: 38px;
+  border-radius: 6px; display: inline-grid; place-items: center; }
+.icon-btn:hover { background: var(--surface-2); color: var(--text); }
 
-.badge { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600; padding: 2px 8px;
-  border-radius: 999px; border: 1px solid transparent; white-space: nowrap; }
-.badge.crit { background: var(--crit-soft); color: var(--crit); }
-.badge.warn { background: var(--warn-soft); color: var(--warn); }
-.badge.ok { background: var(--ok-soft); color: var(--ok); }
+/* Badges read like small road signs: solid for urgent states, quiet outline for the rest. */
+.badge { display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-display), sans-serif; font-size: 13.5px;
+  font-weight: 600; padding: 1px 8px; border-radius: 4px; border: 1.5px solid transparent; white-space: nowrap; line-height: 1.35; }
+.badge.crit { background: var(--crit); color: #fff; }
+.badge.warn { background: var(--sign); color: var(--sign-ink); }
+.badge.ok { background: var(--ok); color: #fff; }
 .badge.info { background: var(--accent-soft); color: var(--accent); }
-.badge.neutral { background: var(--surface-2); color: var(--text-2); border-color: var(--border); }
+.badge.neutral { background: transparent; color: var(--text-2); border-color: var(--border-strong); }
 .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; background: currentColor; }
 
-table.t { width: 100%; border-collapse: collapse; font-size: 13px; }
-table.t th { text-align: left; font-weight: 500; font-size: 12px; color: var(--muted); padding: 8px 16px;
-  border-bottom: 1px solid var(--border); background: var(--surface-2); }
+table.t { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.t th { text-align: left; font-family: var(--font-display), sans-serif; font-weight: 600; font-size: 14px; color: var(--muted);
+  padding: 8px 16px; border-bottom: 1.5px solid var(--border); }
 table.t td { padding: 10px 16px; border-bottom: 1px solid var(--border); vertical-align: middle; }
 table.t tr:last-child td { border-bottom: 0; }
-table.t tr.sel td { background: var(--accent-soft); }
+table.t tr.sel td { background: var(--sign-soft); }
+table.t tr.sel td:first-child { box-shadow: inset 4px 0 0 var(--sign); }
 table.t tbody tr { cursor: pointer; }
 table.t tbody tr:hover td { background: var(--surface-2); }
 
-.footer { text-align: center; color: var(--muted); font-size: 12px; padding: 14px 0 18px; }
+.footer { text-align: center; color: var(--muted); font-size: 13px; padding: 18px 16px 22px; }
 .footer b { color: var(--text-2); font-weight: 600; }
 
 .leaflet-container { background: var(--surface-2) !important; font: inherit !important; }
-[data-theme="dark"] .leaflet-control-attribution { background: rgba(22, 26, 33, 0.8) !important; color: var(--muted) !important; }
+.leaflet-tooltip { font-family: var(--font-display), sans-serif !important; font-size: 14px !important; font-weight: 600; border-radius: 4px !important; }
+[data-theme="dark"] .leaflet-control-attribution { background: rgba(27, 27, 25, 0.85) !important; color: var(--muted) !important; }
 [data-theme="dark"] .leaflet-control-attribution a { color: var(--accent) !important; }
 
 /* Dark map: invert OSM tiles, then turn hue back so water stays blue-ish; markers are unaffected. */
-[data-theme="dark"] .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9) saturate(0.6); }
-.leaflet-tile-pane { filter: saturate(0.55); }
+[data-theme="dark"] .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.95) saturate(0.4) sepia(0.15); }
+.leaflet-tile-pane { filter: saturate(0.45) sepia(0.12); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

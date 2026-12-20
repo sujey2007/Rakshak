@@ -80,6 +80,7 @@ export default function Dashboard() {
 
   return (
     <div className={styles.shell}>
+      <div className={styles.topWrap}>
       <header className={styles.top}>
         <div className={styles.brand}><Logo /><div><b>Golden Hour Copilot</b><span>Control room · Chengalpattu district</span></div></div>
         <nav className={styles.nav}>
@@ -88,16 +89,18 @@ export default function Dashboard() {
           <Link href="/">About</Link>
         </nav>
         <div className={styles.topRight}>
-          <span className="badge neutral" title="Two background cases are generated so the board is never empty in a demo">Demo cases included</span>
+          <span className="badge neutral" title="Two background cases are generated so the board is never empty in a demo">Includes 2 demo cases</span>
           <span className={`mono ${styles.clock}`}>{now ? clock(now) : "--:--:--"}</span>
           <ThemeToggle />
         </div>
       </header>
+      <div className="lane" />
+      </div>
 
       <main className={styles.main}>
         <section className={styles.kpis}>
           <Kpi label="Active incidents" value={active.length} note={`${active.filter((i) => i.severity === "critical").length} critical`} tone={active.some((i) => i.severity === "critical") ? "crit" : undefined} />
-          <Kpi label="At risk of missing golden hour" value={atRisk} note="projected arrival > 60 min" tone={atRisk ? "crit" : "ok"} />
+          <Kpi label="At risk of missing the golden hour" value={atRisk} note="projected arrival after 60 min" alarm={atRisk > 0} />
           <Kpi label="Ambulances free" value={`${freeAmb} / ${data?.fleet.length ?? 0}`} note="district fleet" />
           <Kpi label="Trauma ICU beds free" value={icu} note={`${data?.hospitals.filter((h) => h.ct && h.trauma_surgeon).length ?? 0} trauma-capable hospitals`} />
         </section>
@@ -173,11 +176,11 @@ export default function Dashboard() {
   );
 }
 
-function Kpi({ label, value, note, tone }: { label: string; value: React.ReactNode; note: string; tone?: "crit" | "ok" }) {
+function Kpi({ label, value, note, tone, alarm }: { label: string; value: React.ReactNode; note: string; tone?: "crit" | "ok"; alarm?: boolean }) {
   return (
-    <div className={`card ${styles.kpi}`}>
+    <div className={`${styles.kpi} ${alarm ? styles.alarm : ""}`}>
+      <div className={styles.kv} style={{ color: tone && !alarm ? `var(--${tone})` : undefined }}>{value}</div>
       <div className={styles.kl}>{label}</div>
-      <div className={styles.kv} style={{ color: tone ? `var(--${tone})` : undefined }}>{value}</div>
       <div className={styles.kn}>{note}</div>
     </div>
   );
@@ -185,33 +188,32 @@ function Kpi({ label, value, note, tone }: { label: string; value: React.ReactNo
 
 function Detail({ inc, now, onAdvance }: { inc: Row & { eta_care_min: number | null }; now: number; onAdvance: (s: "transport" | "arrived") => void }) {
   const el = (now - inc.timeline.detected!) / 60000;
-  const pct = Math.min(el / 60, 1);
-  return (
+    return (
     <>
       <div className="card-h">
-        <h2 className="mono" style={{ fontSize: 14 }}>{inc.id}</h2>
+        <h2 className="mono" style={{ fontSize: 22 }}>{inc.id}</h2>
         <span className={`badge ${inc.severity === "critical" ? "crit" : "warn"}`}>{inc.severity}</span>
         {inc.demo && <span className="badge neutral">demo</span>}
         <div className="right muted" style={{ fontSize: 12 }}>{inc.source === "auto" ? "Auto-detected" : "SOS"} · {inc.mist.reported}</div>
       </div>
       <div className={styles.dBody}>
-        <div className={styles.timer}>
-          <div><div className={styles.kl}>Golden hour used</div><div className={`mono ${styles.big}`}>{mins(el)}</div></div>
-          <div style={{ flex: 1 }}>
-            <div className={styles.track}><i style={{ width: `${pct * 100}%`, background: el > 60 ? "var(--crit)" : el > 45 ? "var(--warn)" : "var(--ok)" }} /></div>
-            <div className="muted" style={{ fontSize: 12, marginTop: 4 }}>
-              {inc.status === "in_care" ? "Patient is in trauma care" : inc.eta_care_min != null ? `Projected arrival at ${Math.round(inc.eta_care_min)} min` : "Awaiting hospital"}
-            </div>
-          </div>
+        <div className={styles.timerLbl}>Golden hour used</div>
+        <div className={`mono ${styles.big}`} style={{ color: el > 60 ? "var(--crit)" : undefined }}>{mins(el)}<small>of 60:00</small></div>
+        <div className={styles.ruler} aria-hidden>
+          {Array.from({ length: 60 }, (_, m) => <i key={m} className={m < el ? (el > 60 ? styles.over : m >= 45 ? styles.late : styles.used) : ""} />)}
         </div>
-        <div className={styles.kl} style={{ marginTop: 14 }}>MIST handover</div>
+        <div className={styles.rulerLbl}><span>0</span><span>15</span><span>30</span><span>45</span><span>60 min</span></div>
+        <div className={styles.status}>
+          {inc.status === "in_care" ? "Patient is in trauma care." : inc.eta_care_min != null ? `Projected to reach trauma care at ${Math.round(inc.eta_care_min)} min.` : "Waiting for a hospital."}
+        </div>
+        <div className={styles.sect}>MIST handover</div>
         <dl className={styles.mist}>
           <dt>M</dt><dd>{inc.mist.M}</dd>
           <dt>I</dt><dd>{inc.mist.I}</dd>
           <dt>S</dt><dd>{inc.mist.S}</dd>
           <dt>T</dt><dd>{inc.mist.T}</dd>
         </dl>
-        <div className={styles.kl} style={{ marginTop: 12 }}>Timeline</div>
+        <div className={styles.sect}>Timeline</div>
         <ol className={styles.tl}>
           {Object.entries(STAGE_LABEL).map(([k, label]) => {
             const t = inc.timeline[k as keyof Incident["timeline"]];
@@ -219,13 +221,13 @@ function Detail({ inc, now, onAdvance }: { inc: Row & { eta_care_min: number | n
           })}
         </ol>
         <div className={styles.meta}>
-          <div><span className={styles.kl}>Ambulance</span><b className="mono">{inc.ambulance ?? "—"}</b></div>
-          <div><span className={styles.kl}>Destination</span><b>{inc.hospital_name ?? "—"}</b></div>
+          <div><span className={styles.timerLbl}>Ambulance</span><b className="mono">{inc.ambulance ?? "—"}</b></div>
+          <div><span className={styles.timerLbl}>Destination</span><b>{inc.hospital_name ?? "—"}</b></div>
         </div>
         {inc.status !== "in_care" && (
-          <div style={{ display: "flex", gap: 8, marginTop: 12 }}>
+          <div className={styles.actions}>
             {!inc.timeline.transport && <button className="btn" onClick={() => onAdvance("transport")}><Icon name="ambulance" />Mark patient loaded</button>}
-            <button className="btn primary" onClick={() => onAdvance("arrived")}><Icon name="hospital" />Mark arrived</button>
+            <button className="btn danger" onClick={() => onAdvance("arrived")}><Icon name="hospital" />Mark arrived</button>
           </div>
         )}
       </div>

@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Text, View } from "react-native";
 import { Banner, Body, Card, Screen, mono } from "@/components/ui";
 import { api, type Incident } from "@/lib/api";
-import { useTheme } from "@/lib/theme";
+import { F, useTheme } from "@/lib/theme";
 
 /**
  * Good Samaritan protection. Sources: Motor Vehicles Act 1988, Section 134A (inserted by the MV (Amendment) Act 2019),
@@ -32,7 +32,7 @@ export default function Samaritan() {
         <View style={{ gap: 10 }}>
           {RIGHTS.map((r, i) => (
             <View key={i} style={{ flexDirection: "row", gap: 10 }}>
-              <Text style={{ color: c.ok, fontWeight: "800" }}>✓</Text>
+              <Text style={{ fontFamily: F.displayHeavy, color: c.ok }}>✓</Text>
               <Body style={{ flex: 1, color: c.text }}>{r}</Body>
             </View>
           ))}

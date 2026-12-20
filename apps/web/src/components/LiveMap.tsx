@@ -71,10 +71,10 @@ export default function LiveMap({ incidents, hospitals, selected, onSelect, them
       Lf.marker([h.lat, h.lon], {
         icon: Lf.divIcon({
           className: "",
-          html: `<div style="width:22px;height:22px;border-radius:5px;display:grid;place-items:center;font:600 12px Inter,Segoe UI;
-            background:${trauma ? c("--surface") : c("--surface-2")};color:${trauma ? c("--ok") : c("--muted")};
-            border:1.5px solid ${trauma ? c("--ok") : c("--border-strong")}">H</div>`,
-          iconSize: [22, 22], iconAnchor: [11, 11],
+          html: `<div style="width:24px;height:24px;border-radius:4px;display:grid;place-items:center;font:800 16px 'Barlow Condensed',var(--font-display),sans-serif;
+            background:${trauma ? "#1a56c4" : "#ffffff"};color:${trauma ? "#ffffff" : "#77736a"};
+            border:2px solid ${trauma ? "#ffffff" : "#c4c0b5"};box-shadow:0 2px 6px rgba(0,0,0,.3)">H</div>`,
+          iconSize: [24, 24], iconAnchor: [12, 12],
         }),
       }).bindTooltip(`${h.name} · ${h.level}${trauma ? " · trauma capable" : ""}`).addTo(lg);
     }
@@ -91,5 +91,5 @@ export default function LiveMap({ incidents, hospitals, selected, onSelect, them
     }
   }
 
-  return <div ref={el} style={{ width: "100%", height: "100%", borderRadius: "0 0 10px 10px" }} />;
+  return <div ref={el} style={{ width: "100%", height: "100%", borderRadius: "0 0 6px 6px" }} />;
 }

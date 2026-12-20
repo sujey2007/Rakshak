@@ -4,7 +4,7 @@ import { Pressable, Text, View } from "react-native";
 import { Banner, Body, Button, Card, Label, Screen } from "@/components/ui";
 import { api, type RoadUser, type Severity } from "@/lib/api";
 import { getFix } from "@/lib/location";
-import { useTheme } from "@/lib/theme";
+import { F, useTheme } from "@/lib/theme";
 
 const USERS: { id: RoadUser; label: string }[] = [
   { id: "two-wheeler", label: "Two-wheeler" }, { id: "pedestrian", label: "Pedestrian" }, { id: "car", label: "Car" },
@@ -53,7 +53,7 @@ export default function Report() {
           {USERS.map((u) => <Chip key={u.id} label={u.label} on={who === u.id} onPress={() => setWho(u.id)} />)}
         </View>
       </Card>
-      <Card title="Quick check" right={<Text style={{ color: sev === "critical" ? c.brand : c.warn, fontWeight: "700", fontSize: 12 }}>{sev.toUpperCase()}</Text>}>
+      <Card title="Quick check" right={<Text style={{ fontFamily: F.display, color: sev === "critical" ? c.brand : c.warn, fontSize: 15 }}>{sev[0].toUpperCase() + sev.slice(1)}</Text>}>
         <View style={{ gap: 14 }}>
           {QUESTIONS.map((q) => (
             <View key={q.key}>
@@ -81,7 +81,7 @@ function Chip({ label, on, onPress }: { label: string; on: boolean; onPress: () 
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: on }}
       style={{ paddingHorizontal: 14, height: 38, borderRadius: 8, borderWidth: 1, justifyContent: "center",
         backgroundColor: on ? c.text : c.surface, borderColor: on ? c.text : c.borderStrong }}>
-      <Text style={{ color: on ? c.bg : c.text, fontWeight: "600", fontSize: 14 }}>{label}</Text>
+      <Text style={{ fontFamily: F.displaySemi, color: on ? c.bg : c.text, fontSize: 17 }}>{label}</Text>
     </Pressable>
   );
 }
