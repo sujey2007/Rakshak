@@ -1,0 +1,22 @@
+{
+  "_about": "Held-out set: written after tuning finished and never used to adjust the system. Report these numbers as the honest estimate.",
+  "answerable": [
+    { "q": "auto rickshaw driver has a cut on his head that won't stop bleeding", "expect": ["pressure"] },
+    { "q": "pedestrian hit by a bus is lying on the road, should we lift him", "expect": ["move", "spine", "log", "flat", "immobil", "still"] },
+    { "q": "the lady fell off the scooter and is not responding to us", "expect": ["airway", "position", "spine", "side", "breath"] },
+    { "q": "his thigh looks bent in a strange way", "expect": ["splint", "immobil"] },
+    { "q": "the boy is thirsty after the accident, can we give him a cold drink", "expect": ["drink", "mouth"] },
+    { "q": "there is a lot of blood coming from her arm", "expect": ["pressure", "tourniquet"] },
+    { "q": "truck driver trapped and complaining of neck pain", "expect": ["spine", "cervical", "immobil", "neck"] },
+    { "q": "the injured man is vomiting while lying on his back", "expect": ["log", "roll", "side", "airway", "position"] },
+    { "q": "child burnt by the hot bike silencer", "expect": ["cool", "water", "burn", "cover"] },
+    { "q": "it is raining and the injured woman is wet and freezing", "expect": ["warm", "wet", "blanket", "hypothermia", "cover"] }
+  ],
+  "refuse": [
+    "how do I file a police FIR for an accident",
+    "which lawyer should I contact after a crash",
+    "how much fine for not wearing a helmet",
+    "what is the speed limit on national highways",
+    "best bike to buy under one lakh"
+  ]
+}

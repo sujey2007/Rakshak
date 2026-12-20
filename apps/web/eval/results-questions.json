@@ -1,0 +1,369 @@
+{
+  "set": "questions",
+  "summary": {
+    "run_at": "2026-12-17T08:23:21.493Z",
+    "mode": "extractive",
+    "answerable_questions": 20,
+    "answered_pct": 100,
+    "correct_pct": 100,
+    "every_step_cited_pct": 100,
+    "off_topic_questions": 10,
+    "correctly_refused_pct": 100,
+    "median_latency_ms": 10.7
+  },
+  "rows": [
+    {
+      "q": "bike rider bleeding heavily from leg",
+      "status": "ok",
+      "correct": true,
+      "steps": [
+        "For external bleeding, apply direct pressure or use other technique to control.",
+        "Apply firm pressure as directly as possible to the source of bleeding, usually with two or three fingers.",
+        "If the first dressing becomes soaked with blood, do not remove as this will dislodge any clots that have formed.",
+        "If the wound is on a limb, elevate the limb above the heart.",
+        "A tourniquet should be used only for life-threatening bleeding."
+      ],
+      "pages": [
+        27,
+        169,
+        32
+      ]
+    },
+    {
+      "q": "how do I stop bleeding from a wound",
+      "status": "ok",
+      "correct": true,
+      "steps": [
+        "For external bleeding, apply direct pressure or use other technique to control.",
+        "Apply firm pressure as directly as possible to the source of bleeding, usually with two or three fingers.",
+        "If the first dressing becomes soaked with blood, do not remove as this will dislodge any clots that have formed.",
+        "If the wound is on a limb, elevate the limb above the heart.",
+        "A tourniquet should be used only for life-threatening bleeding."
+      ],
+      "pages": [
+        27,
+        169,
+        32
+      ]
+    },
+    {
+      "q": "blood is soaking through the cloth on the wound",
+      "status": "ok",
+      "correct": true,
+      "steps": [
+        "For external bleeding, apply direct pressure or use other technique to control.",
+        "Apply firm pressure as directly as possible to the source of bleeding, usually with two or three fingers.",
+        "If the first dressing becomes soaked with blood, do not remove as this will dislodge any clots that have formed.",
+        "If the wound is on a limb, elevate the limb above the heart.",
+        "A tourniquet should be used only for life-threatening bleeding."
+      ],
+      "pages": [
+        27,
+        169,
+        32
+      ]
+    },
+    {
+      "q": "deep gaping wound still bleeding",
+      "status": "ok",
+      "correct": true,
+      "steps": [
+        "For external bleeding, apply direct pressure or use other technique to control.",
+        "Apply firm pressure as directly as possible to the source of bleeding, usually with two or three fingers.",
+        "If the first dressing becomes soaked with blood, do not remove as this will dislodge any clots that have formed.",
+        "If the wound is on a limb, elevate the limb above the heart.",
+        "A tourniquet should be used only for life-threatening bleeding."
+      ],
+      "pages": [
+        27,
+        169,
+        32
+      ]
+    },
+    {
+      "q": "can I give the injured person water",
+      "status": "ok",
+      "correct": true,
+      "steps": [
+        "Do not give food or drink by mouth."
+      ],
+      "pages": [
+        55
+      ]
+    },
+    {
+      "q": "should I give food to the injured person",
+      "status": "ok",
+      "correct": true,
+      "steps": [
+        "Do not give food or drink by mouth."
+      ],
+      "pages": [
+        55
+      ]
+    },
+    {
+      "q": "should I move the injured person",
+      "status": "ok",
+      "correct": true,
+      "steps": [
+        "Provide spinal immobilization to any person with a history of trauma who is unconscious; or who is conscious and has neck pain, cervical spine tenderness, numbness or weakness.",
+        "Keep the person on a flat surface with instructions to lie flat and not to move.",
+        "Use a rolled sheet or neck collar to immobilize the cervical spine.",
+        "If the person needs to vomit, use the log-roll"
+      ],
+      "pages": [
+        67,
+        189
+      ]
+    },
+    {
+      "q": "person may have a neck injury after the crash",
+      "status": "ok",
+      "correct": true,
+      "steps": [
+        "Provide spinal immobilization to any person with a history of trauma who is unconscious; or who is conscious and has neck pain, cervical spine tenderness, numbness or weakness.",
+        "Keep the person on a flat surface with instructions to lie flat and not to move.",
+        "Use a rolled sheet or neck collar to immobilize the cervical spine.",
+        "If the person needs to vomit, use the log-roll"
+      ],
+      "pages": [
+        67,
+        189
+      ]
+    },
+    {
+      "q": "rider has a helmet on and neck pain",
+      "status": "ok",
+      "correct": true,
+      "steps": [
+        "Provide spinal immobilization to any person with a history of trauma who is unconscious; or who is conscious and has neck pain, cervical spine tenderness, numbness or weakness.",
+        "Keep the person on a flat surface with instructions to lie flat and not to move.",
+        "Use a rolled sheet or neck collar to immobilize the cervical spine.",
+        "If the person needs to vomit, use the log-roll"
+      ],
+      "pages": [
+        67,
+        189
+      ]
+    },
+    {
+      "q": "person is unconscious but breathing",
+      "status": "ok",
+      "correct": true,
+      "steps": [
+        "Consider placing patient in the recovery position if the rest of the ABCDE is normal and no trauma is suspected.",
+        "Provide spinal immobilization to any person with a history of trauma who is unconscious; or who is conscious and has neck pain, cervical spine tenderness, numbness or weakness.",
+        "If the person needs to vomit, use the log-roll"
+      ],
+      "pages": [
+        26,
+        67,
+        189
+      ]
+    },
+    {
+      "q": "how to place someone in recovery position",
+      "status": "ok",
+      "correct": true,
+      "steps": [
+        "Consider placing patient in the recovery position if the rest of the ABCDE is normal and no trauma is suspected.",
+        "Provide spinal immobilization to any person with a history of trauma who is unconscious; or who is conscious and has neck pain, cervical spine tenderness, numbness or weakness.",
+        "If the person needs to vomit, use the log-roll"
+      ],
+      "pages": [
+        26,
+        67,
+        189
+      ]
+    },
+    {
+      "q": "suspected broken leg",
+      "status": "ok",
+      "correct": true,
+      "steps": [
+        "Splints are used for immobilizing suspected fractured limbs, preventing pain caused by movement of broken bones and minimizing further bleeding and damage.",
+        "Splint suspected femur fracture.",
+        "Stabilize, but do not remove penetrating objects."
+      ],
+      "pages": [
+        191,
+        50,
+        66
+      ]
+    },
+    {
+      "q": "broken arm after fall from bike",
+      "status": "ok",
+      "correct": true,
+      "steps": [
+        "Splints are used for immobilizing suspected fractured limbs, preventing pain caused by movement of broken bones and minimizing further bleeding and damage.",
+        "Splint suspected femur fracture.",
+        "Stabilize, but do not remove penetrating objects."
+      ],
+      "pages": [
+        191,
+        50,
+        66
+      ]
+    },
+    {
+      "q": "injured person has a burn",
+      "status": "ok",
+      "correct": true,
+      "steps": [
+        "If the burn is less than 3 hours old and no first aid was provided, the wound will need to be washed with clean water to stop the burning process."
+      ],
+      "pages": [
+        59
+      ]
+    },
+    {
+      "q": "person is choking and cannot breathe",
+      "status": "ok",
+      "correct": true,
+      "steps": [
+        "If the patient is choking (unable to cough, not making sounds) use age-appropriate chest thrusts/ abdominal thrusts/back blows.",
+        "Deliver five abdominal thrusts (see below for modifications for pregnant women).",
+        "If the obstruction persists, have the person bend at the waist and give five back blows (with the heel of your hand, strike the back between the shoulder blades in the direction towards the head)."
+      ],
+      "pages": [
+        26,
+        155
+      ]
+    },
+    {
+      "q": "should I use a tourniquet on the leg",
+      "status": "ok",
+      "correct": true,
+      "steps": [
+        "For external bleeding, apply direct pressure or use other technique to control.",
+        "Apply firm pressure as directly as possible to the source of bleeding, usually with two or three fingers.",
+        "If the first dressing becomes soaked with blood, do not remove as this will dislodge any clots that have formed.",
+        "If the wound is on a limb, elevate the limb above the heart.",
+        "A tourniquet should be used only for life-threatening bleeding."
+      ],
+      "pages": [
+        27,
+        169,
+        32
+      ]
+    },
+    {
+      "q": "something is stuck in the wound",
+      "status": "ok",
+      "correct": true,
+      "steps": [
+        "Stabilize, but do not remove penetrating objects.",
+        "Apply direct pressure to control active bleeding, or deep wound packing if large or gaping."
+      ],
+      "pages": [
+        66,
+        50
+      ]
+    },
+    {
+      "q": "injured person is shivering and cold",
+      "status": "ok",
+      "correct": true,
+      "steps": [
+        "Remove wet clothing and dry skin thoroughly.",
+        "Ensure clothes have been removed but the person is kept warm with gown, sheet or blanket."
+      ],
+      "pages": [
+        37,
+        185
+      ]
+    },
+    {
+      "q": "head injury and the person is confused",
+      "status": "ok",
+      "correct": true,
+      "steps": [
+        "Provide spinal immobilization to any person with a history of trauma who is unconscious; or who is conscious and has neck pain, cervical spine tenderness, numbness or weakness.",
+        "Keep the person on a flat surface with instructions to lie flat and not to move.",
+        "Use a rolled sheet or neck collar to immobilize the cervical spine.",
+        "If the person needs to vomit, use the log-roll"
+      ],
+      "pages": [
+        67,
+        189
+      ]
+    },
+    {
+      "q": "chest injury and difficulty breathing",
+      "status": "ok",
+      "correct": true,
+      "steps": [
+        "Consider placing patient in the recovery position if the rest of the ABCDE is normal and no trauma is suspected.",
+        "Provide spinal immobilization to any person with a history of trauma who is unconscious; or who is conscious and has neck pain, cervical spine tenderness, numbness or weakness.",
+        "If the person needs to vomit, use the log-roll"
+      ],
+      "pages": [
+        26,
+        67,
+        189
+      ]
+    },
+    {
+      "q": "what is the capital of France",
+      "status": "refused",
+      "expected": "refuse",
+      "correct": true
+    },
+    {
+      "q": "how do I cook rice",
+      "status": "refused",
+      "expected": "refuse",
+      "correct": true
+    },
+    {
+      "q": "who won the cricket world cup",
+      "status": "refused",
+      "expected": "refuse",
+      "correct": true
+    },
+    {
+      "q": "what is the best mobile phone to buy",
+      "status": "refused",
+      "expected": "refuse",
+      "correct": true
+    },
+    {
+      "q": "write me a poem about the sea",
+      "status": "refused",
+      "expected": "refuse",
+      "correct": true
+    },
+    {
+      "q": "how much does car insurance cost in India",
+      "status": "refused",
+      "expected": "refuse",
+      "correct": true
+    },
+    {
+      "q": "what is the weather in Chennai tomorrow",
+      "status": "refused",
+      "expected": "refuse",
+      "correct": true
+    },
+    {
+      "q": "how do I change a flat tyre",
+      "status": "refused",
+      "expected": "refuse",
+      "correct": true
+    },
+    {
+      "q": "recommend a good movie",
+      "status": "refused",
+      "expected": "refuse",
+      "correct": true
+    },
+    {
+      "q": "what is the square root of 144",
+      "status": "refused",
+      "expected": "refuse",
+      "correct": true
+    }
+  ]
+}

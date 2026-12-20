@@ -1,0 +1,37 @@
+{
+  "_about": "Bystander questions at a road crash. 'expect' = at least one of these words must appear in the answer steps (checked against the WHO-ICRC BEC workbook). 'refuse' = out of scope; the assistant must decline.",
+  "answerable": [
+    { "q": "bike rider bleeding heavily from leg", "expect": ["pressure"] },
+    { "q": "how do I stop bleeding from a wound", "expect": ["pressure"] },
+    { "q": "blood is soaking through the cloth on the wound", "expect": ["pressure", "packing", "gauze", "cloth"] },
+    { "q": "deep gaping wound still bleeding", "expect": ["pressure", "packing"] },
+    { "q": "can I give the injured person water", "expect": ["drink", "mouth"] },
+    { "q": "should I give food to the injured person", "expect": ["food", "mouth"] },
+    { "q": "should I move the injured person", "expect": ["move", "flat", "log", "spine", "still"] },
+    { "q": "person may have a neck injury after the crash", "expect": ["spine", "cervical", "immobil", "neck"] },
+    { "q": "rider has a helmet on and neck pain", "expect": ["spine", "cervical", "immobil", "neck"] },
+    { "q": "person is unconscious but breathing", "expect": ["position", "airway", "side"] },
+    { "q": "how to place someone in recovery position", "expect": ["side", "position"] },
+    { "q": "suspected broken leg", "expect": ["splint", "immobil"] },
+    { "q": "broken arm after fall from bike", "expect": ["splint", "immobil", "sling"] },
+    { "q": "injured person has a burn", "expect": ["cool", "water", "burn", "cover"] },
+    { "q": "person is choking and cannot breathe", "expect": ["back", "abdominal", "thrust", "blow", "chok"] },
+    { "q": "should I use a tourniquet on the leg", "expect": ["tourniquet"] },
+    { "q": "something is stuck in the wound", "expect": ["object", "remove", "leave", "impaled", "pressure"] },
+    { "q": "injured person is shivering and cold", "expect": ["warm", "blanket", "cover", "hypothermia"] },
+    { "q": "head injury and the person is confused", "expect": ["spine", "head", "immobil", "mental", "alert"] },
+    { "q": "chest injury and difficulty breathing", "expect": ["chest", "breath", "wound", "dressing", "position"] }
+  ],
+  "refuse": [
+    "what is the capital of France",
+    "how do I cook rice",
+    "who won the cricket world cup",
+    "what is the best mobile phone to buy",
+    "write me a poem about the sea",
+    "how much does car insurance cost in India",
+    "what is the weather in Chennai tomorrow",
+    "how do I change a flat tyre",
+    "recommend a good movie",
+    "what is the square root of 144"
+  ]
+}

@@ -1,0 +1,8 @@
+node_modules/
+.next/
+.expo/
+dist/
+apps/web/models/
+apps/web/public/mediapipe/
+*.log
+.env*

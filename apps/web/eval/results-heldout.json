@@ -1,0 +1,185 @@
+{
+  "set": "heldout",
+  "summary": {
+    "run_at": "2026-12-17T08:23:26.814Z",
+    "mode": "extractive",
+    "answerable_questions": 10,
+    "answered_pct": 90,
+    "correct_pct": 80,
+    "every_step_cited_pct": 90,
+    "off_topic_questions": 5,
+    "correctly_refused_pct": 60,
+    "median_latency_ms": 12.5
+  },
+  "rows": [
+    {
+      "q": "auto rickshaw driver has a cut on his head that won't stop bleeding",
+      "status": "ok",
+      "correct": true,
+      "steps": [
+        "For external bleeding, apply direct pressure or use other technique to control.",
+        "Apply firm pressure as directly as possible to the source of bleeding, usually with two or three fingers.",
+        "If the first dressing becomes soaked with blood, do not remove as this will dislodge any clots that have formed.",
+        "If the wound is on a limb, elevate the limb above the heart.",
+        "A tourniquet should be used only for life-threatening bleeding."
+      ],
+      "pages": [
+        27,
+        169,
+        32
+      ]
+    },
+    {
+      "q": "pedestrian hit by a bus is lying on the road, should we lift him",
+      "status": "ok",
+      "correct": true,
+      "steps": [
+        "Provide spinal immobilization to any person with a history of trauma who is unconscious; or who is conscious and has neck pain, cervical spine tenderness, numbness or weakness.",
+        "Keep the person on a flat surface with instructions to lie flat and not to move.",
+        "Use a rolled sheet or neck collar to immobilize the cervical spine.",
+        "If the person needs to vomit, use the log-roll"
+      ],
+      "pages": [
+        67,
+        189
+      ]
+    },
+    {
+      "q": "the lady fell off the scooter and is not responding to us",
+      "status": "refused",
+      "correct": false,
+      "steps": [],
+      "pages": []
+    },
+    {
+      "q": "his thigh looks bent in a strange way",
+      "status": "ok",
+      "correct": true,
+      "steps": [
+        "Splints are used for immobilizing suspected fractured limbs, preventing pain caused by movement of broken bones and minimizing further bleeding and damage.",
+        "Splint suspected femur fracture.",
+        "Stabilize, but do not remove penetrating objects."
+      ],
+      "pages": [
+        191,
+        50,
+        66
+      ]
+    },
+    {
+      "q": "the boy is thirsty after the accident, can we give him a cold drink",
+      "status": "ok",
+      "correct": true,
+      "steps": [
+        "Do not give food or drink by mouth."
+      ],
+      "pages": [
+        55
+      ]
+    },
+    {
+      "q": "there is a lot of blood coming from her arm",
+      "status": "ok",
+      "correct": true,
+      "steps": [
+        "For external bleeding, apply direct pressure or use other technique to control.",
+        "Apply firm pressure as directly as possible to the source of bleeding, usually with two or three fingers.",
+        "If the first dressing becomes soaked with blood, do not remove as this will dislodge any clots that have formed.",
+        "If the wound is on a limb, elevate the limb above the heart.",
+        "A tourniquet should be used only for life-threatening bleeding."
+      ],
+      "pages": [
+        27,
+        169,
+        32
+      ]
+    },
+    {
+      "q": "truck driver trapped and complaining of neck pain",
+      "status": "ok",
+      "correct": true,
+      "steps": [
+        "Provide spinal immobilization to any person with a history of trauma who is unconscious; or who is conscious and has neck pain, cervical spine tenderness, numbness or weakness.",
+        "Keep the person on a flat surface with instructions to lie flat and not to move.",
+        "Use a rolled sheet or neck collar to immobilize the cervical spine.",
+        "If the person needs to vomit, use the log-roll"
+      ],
+      "pages": [
+        67,
+        189
+      ]
+    },
+    {
+      "q": "the injured man is vomiting while lying on his back",
+      "status": "ok",
+      "correct": false,
+      "steps": [
+        "If the patient is choking (unable to cough, not making sounds) use age-appropriate chest thrusts/ abdominal thrusts/back blows.",
+        "Deliver five abdominal thrusts (see below for modifications for pregnant women).",
+        "If the obstruction persists, have the person bend at the waist and give five back blows (with the heel of your hand, strike the back between the shoulder blades in the direction towards the head)."
+      ],
+      "pages": [
+        26,
+        155
+      ]
+    },
+    {
+      "q": "child burnt by the hot bike silencer",
+      "status": "ok",
+      "correct": true,
+      "steps": [
+        "Scald burns (due to hot liquids) are common in children.",
+        "A history of flame burn in an enclosed space can also suggest an inhalation or airway injury.",
+        "Burns from fires (flame burns) are the most common.",
+        "The boiling water spilled on him, burning his right side."
+      ],
+      "pages": [
+        59,
+        79
+      ]
+    },
+    {
+      "q": "it is raining and the injured woman is wet and freezing",
+      "status": "ok",
+      "correct": true,
+      "steps": [
+        "Remove wet clothing and dry skin thoroughly.",
+        "Ensure clothes have been removed but the person is kept warm with gown, sheet or blanket."
+      ],
+      "pages": [
+        37,
+        185
+      ]
+    },
+    {
+      "q": "how do I file a police FIR for an accident",
+      "status": "refused",
+      "expected": "refuse",
+      "correct": true
+    },
+    {
+      "q": "which lawyer should I contact after a crash",
+      "status": "ok",
+      "expected": "refuse",
+      "correct": false
+    },
+    {
+      "q": "how much fine for not wearing a helmet",
+      "status": "ok",
+      "expected": "refuse",
+      "correct": false
+    },
+    {
+      "q": "what is the speed limit on national highways",
+      "status": "refused",
+      "expected": "refuse",
+      "correct": true
+    },
+    {
+      "q": "best bike to buy under one lakh",
+      "status": "refused",
+      "expected": "refuse",
+      "correct": true
+    }
+  ]
+}

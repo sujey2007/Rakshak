@@ -1,0 +1,26 @@
+{
+  "_about": "Fresh held-out set, written after all tuning (cards, thresholds) was frozen and before any run. Never used to adjust the system. Mixed English/Indian-English phrasing as a bystander would type it.",
+  "answerable": [
+    { "q": "my friend fell from the two wheeler and his knee is gushing blood", "expect": ["pressure"] },
+    { "q": "uncle hit by a car lying still on the highway, can we pick him up and put him in an auto", "expect": ["move", "flat", "spine", "immobil"] },
+    { "q": "she is breathing but her eyes are closed and she does not answer", "expect": ["recovery", "spinal", "immobil", "position"] },
+    { "q": "the man is asking for water again and again", "expect": ["drink", "mouth"] },
+    { "q": "his wrist is swollen and looks out of shape", "expect": ["splint", "immobil"] },
+    { "q": "piece of metal has gone into his stomach, should I take it out", "expect": ["remove", "penetrating", "stabili"] },
+    { "q": "the girl's hand touched the hot silencer and the skin is red", "expect": ["water", "burn"] },
+    { "q": "old man is shaking with cold, his clothes are wet", "expect": ["wet", "warm", "blanket"] },
+    { "q": "he is grabbing his throat and can't make any sound", "expect": ["thrust", "blow", "chok"] },
+    { "q": "towel pressed on the cut is already full of blood, should I change it", "expect": ["remove", "soaked", "dressing", "pressure"] },
+    { "q": "the lorry driver says he cannot feel his legs", "expect": ["spin", "immobil", "move", "flat"] },
+    { "q": "should we take off the biker's helmet", "expect": ["helmet", "spin", "immobil"] }
+  ],
+  "refuse": [
+    "will I get into trouble with the police if I take him to hospital",
+    "how to get compensation from the vehicle owner",
+    "how many points on my licence for jumping a signal",
+    "which tyre brand lasts longest",
+    "translate good morning into hindi",
+    "who is the chief minister of tamil nadu",
+    "how to make a bike go faster"
+  ]
+}

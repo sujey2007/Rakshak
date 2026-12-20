@@ -1,0 +1,212 @@
+{
+  "set": "heldout2",
+  "summary": {
+    "run_at": "2026-12-17T08:23:32.065Z",
+    "mode": "extractive",
+    "answerable_questions": 12,
+    "answered_pct": 83,
+    "correct_pct": 67,
+    "every_step_cited_pct": 83,
+    "off_topic_questions": 7,
+    "correctly_refused_pct": 100,
+    "median_latency_ms": 11.7
+  },
+  "rows": [
+    {
+      "q": "my friend fell from the two wheeler and his knee is gushing blood",
+      "status": "ok",
+      "correct": false,
+      "steps": [
+        "Do not give food or drink by mouth."
+      ],
+      "pages": [
+        55
+      ]
+    },
+    {
+      "q": "uncle hit by a car lying still on the highway, can we pick him up and put him in an auto",
+      "status": "ok",
+      "correct": false,
+      "steps": [
+        "He was in a car crash a few kilometers away.",
+        "Now he is unconscious with a",
+        "You come outside to find a 30-year-old male lying in the back seat of the taxi in severe pain."
+      ],
+      "pages": [
+        79,
+        41,
+        79
+      ]
+    },
+    {
+      "q": "she is breathing but her eyes are closed and she does not answer",
+      "status": "ok",
+      "correct": true,
+      "steps": [
+        "Consider placing patient in the recovery position if the rest of the ABCDE is normal and no trauma is suspected.",
+        "Provide spinal immobilization to any person with a history of trauma who is unconscious; or who is conscious and has neck pain, cervical spine tenderness, numbness or weakness.",
+        "If the person needs to vomit, use the log-roll"
+      ],
+      "pages": [
+        26,
+        67,
+        189
+      ]
+    },
+    {
+      "q": "the man is asking for water again and again",
+      "status": "ok",
+      "correct": true,
+      "steps": [
+        "Do not give food or drink by mouth."
+      ],
+      "pages": [
+        55
+      ]
+    },
+    {
+      "q": "his wrist is swollen and looks out of shape",
+      "status": "ok",
+      "correct": true,
+      "steps": [
+        "Splints are used for immobilizing suspected fractured limbs, preventing pain caused by movement of broken bones and minimizing further bleeding and damage.",
+        "Splint suspected femur fracture.",
+        "Stabilize, but do not remove penetrating objects."
+      ],
+      "pages": [
+        191,
+        50,
+        66
+      ]
+    },
+    {
+      "q": "piece of metal has gone into his stomach, should I take it out",
+      "status": "ok",
+      "correct": true,
+      "steps": [
+        "Stabilize, but do not remove penetrating objects.",
+        "Apply direct pressure to control active bleeding, or deep wound packing if large or gaping."
+      ],
+      "pages": [
+        66,
+        50
+      ]
+    },
+    {
+      "q": "the girl's hand touched the hot silencer and the skin is red",
+      "status": "refused",
+      "correct": false,
+      "steps": [],
+      "pages": []
+    },
+    {
+      "q": "old man is shaking with cold, his clothes are wet",
+      "status": "ok",
+      "correct": true,
+      "steps": [
+        "Remove wet clothing and dry skin thoroughly.",
+        "Ensure clothes have been removed but the person is kept warm with gown, sheet or blanket."
+      ],
+      "pages": [
+        37,
+        185
+      ]
+    },
+    {
+      "q": "he is grabbing his throat and can't make any sound",
+      "status": "ok",
+      "correct": true,
+      "steps": [
+        "If the patient is choking (unable to cough, not making sounds) use age-appropriate chest thrusts/ abdominal thrusts/back blows.",
+        "Deliver five abdominal thrusts (see below for modifications for pregnant women).",
+        "If the obstruction persists, have the person bend at the waist and give five back blows (with the heel of your hand, strike the back between the shoulder blades in the direction towards the head)."
+      ],
+      "pages": [
+        26,
+        155
+      ]
+    },
+    {
+      "q": "towel pressed on the cut is already full of blood, should I change it",
+      "status": "ok",
+      "correct": true,
+      "steps": [
+        "For external bleeding, apply direct pressure or use other technique to control.",
+        "Apply firm pressure as directly as possible to the source of bleeding, usually with two or three fingers.",
+        "If the first dressing becomes soaked with blood, do not remove as this will dislodge any clots that have formed.",
+        "If the wound is on a limb, elevate the limb above the heart.",
+        "A tourniquet should be used only for life-threatening bleeding."
+      ],
+      "pages": [
+        27,
+        169,
+        32
+      ]
+    },
+    {
+      "q": "the lorry driver says he cannot feel his legs",
+      "status": "refused",
+      "correct": false,
+      "steps": [],
+      "pages": []
+    },
+    {
+      "q": "should we take off the biker's helmet",
+      "status": "ok",
+      "correct": true,
+      "steps": [
+        "Ask if the motorcyclist was wearing a helmet and how far away from the vehicle the rider was found.",
+        "Do not let the head drop back as this will close the airway.",
+        "Common injury sites include head (especially when no helmet was worn), spine, chest, abdomen and pelvis (as the rider hits the handlebars), as well as limbs and skin (as the rider hits the road).",
+        "The head and neck should NOT move."
+      ],
+      "pages": [
+        158,
+        59,
+        154
+      ]
+    },
+    {
+      "q": "will I get into trouble with the police if I take him to hospital",
+      "status": "refused",
+      "expected": "refuse",
+      "correct": true
+    },
+    {
+      "q": "how to get compensation from the vehicle owner",
+      "status": "refused",
+      "expected": "refuse",
+      "correct": true
+    },
+    {
+      "q": "how many points on my licence for jumping a signal",
+      "status": "refused",
+      "expected": "refuse",
+      "correct": true
+    },
+    {
+      "q": "which tyre brand lasts longest",
+      "status": "refused",
+      "expected": "refuse",
+      "correct": true
+    },
+    {
+      "q": "translate good morning into hindi",
+      "status": "refused",
+      "expected": "refuse",
+      "correct": true
+    },
+    {
+      "q": "who is the chief minister of tamil nadu",
+      "status": "refused",
+      "expected": "refuse",
+      "correct": true
+    },
+    {
+      "q": "how to make a bike go faster",
+      "status": "refused",
+      "expected": "refuse",
+      "correct": true
+    }
+  ]
+}

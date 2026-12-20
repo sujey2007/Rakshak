@@ -1,0 +1,220 @@
+[
+  {
+    "id": "bleeding",
+    "title": "Heavy bleeding",
+    "examples": [
+      "someone is bleeding a lot",
+      "blood is pouring from a wound",
+      "how do I stop the bleeding",
+      "deep cut that keeps bleeding",
+      "the cloth on the wound is soaked with blood",
+      "should I use a tourniquet"
+    ],
+    "steps": [
+      {
+        "text": "For external bleeding, apply direct pressure or use other technique to control.",
+        "page": 27
+      },
+      {
+        "text": "Apply firm pressure as directly as possible to the source of bleeding, usually with two or three fingers.",
+        "page": 169
+      },
+      {
+        "text": "If the first dressing becomes soaked with blood, do not remove as this will dislodge any clots that have formed.",
+        "page": 169
+      },
+      {
+        "text": "If the wound is on a limb, elevate the limb above the heart.",
+        "page": 169
+      },
+      {
+        "text": "A tourniquet should be used only for life-threatening bleeding.",
+        "page": 32
+      }
+    ]
+  },
+  {
+    "id": "spine",
+    "title": "Possible neck or spine injury — don't move them",
+    "examples": [
+      "should I move the injured person",
+      "can we lift him off the road",
+      "may have hurt his neck",
+      "back pain after being thrown off the bike",
+      "should we carry her to the side",
+      "neck injury after the crash"
+    ],
+    "steps": [
+      {
+        "text": "Provide spinal immobilization to any person with a history of trauma who is unconscious; or who is conscious and has neck pain, cervical spine tenderness, numbness or weakness.",
+        "page": 67
+      },
+      {
+        "text": "Keep the person on a flat surface with instructions to lie flat and not to move.",
+        "page": 189
+      },
+      {
+        "text": "Use a rolled sheet or neck collar to immobilize the cervical spine.",
+        "page": 67
+      },
+      {
+        "text": "If the person needs to vomit, use the log-roll",
+        "page": 189
+      }
+    ],
+    "note": "The WHO manual has no helmet-removal instruction. Common first-aid practice: leave a helmet on unless it blocks breathing, and keep the head still. (Not from WHO.)"
+  },
+  {
+    "id": "unconscious",
+    "title": "Unresponsive person",
+    "examples": [
+      "person is unconscious",
+      "he is not responding",
+      "she won't wake up",
+      "passed out after the accident",
+      "not answering when we call him",
+      "breathing but unconscious",
+      "how to put someone in the recovery position"
+    ],
+    "steps": [
+      {
+        "text": "Consider placing patient in the recovery position if the rest of the ABCDE is normal and no trauma is suspected.",
+        "page": 26
+      },
+      {
+        "text": "Provide spinal immobilization to any person with a history of trauma who is unconscious; or who is conscious and has neck pain, cervical spine tenderness, numbness or weakness.",
+        "page": 67
+      },
+      {
+        "text": "If the person needs to vomit, use the log-roll",
+        "page": 189
+      }
+    ],
+    "note": "After a crash, assume trauma: keep the head and neck in line. If they are not breathing, open the CPR coach."
+  },
+  {
+    "id": "nothing_by_mouth",
+    "title": "Food or drink",
+    "examples": [
+      "can I give them water",
+      "he is asking for a drink",
+      "should I give her something to eat",
+      "thirsty after the accident",
+      "give tea or juice to the injured"
+    ],
+    "steps": [
+      {
+        "text": "Do not give food or drink by mouth.",
+        "page": 55
+      }
+    ]
+  },
+  {
+    "id": "fracture",
+    "title": "Possible broken bone",
+    "examples": [
+      "leg looks broken",
+      "arm is bent the wrong way",
+      "suspected fracture",
+      "bone sticking out",
+      "can't move the leg after the fall",
+      "broken arm"
+    ],
+    "steps": [
+      {
+        "text": "Splints are used for immobilizing suspected fractured limbs, preventing pain caused by movement of broken bones and minimizing further bleeding and damage.",
+        "page": 191
+      },
+      {
+        "text": "Splint suspected femur fracture.",
+        "page": 50
+      },
+      {
+        "text": "Stabilize, but do not remove penetrating objects.",
+        "page": 66
+      }
+    ],
+    "note": "Do not try to straighten the limb yourself; support it in the position found."
+  },
+  {
+    "id": "burn",
+    "title": "Burns",
+    "examples": [
+      "he got burnt",
+      "burn from the hot engine",
+      "skin burnt by the exhaust",
+      "fire burn after the crash"
+    ],
+    "steps": [
+      {
+        "text": "If the burn is less than 3 hours old and no first aid was provided, the wound will need to be washed with clean water to stop the burning process.",
+        "page": 59
+      }
+    ],
+    "note": "The WHO BEC manual covers burns mainly for clinicians; this is the only bystander-level step it gives."
+  },
+  {
+    "id": "cold",
+    "title": "Cold, wet or shivering",
+    "examples": [
+      "the injured person is shivering",
+      "she is wet from the rain",
+      "he feels very cold",
+      "freezing at night on the highway"
+    ],
+    "steps": [
+      {
+        "text": "Remove wet clothing and dry skin thoroughly.",
+        "page": 37
+      },
+      {
+        "text": "Ensure clothes have been removed but the person is kept warm with gown, sheet or blanket.",
+        "page": 185
+      }
+    ]
+  },
+  {
+    "id": "choking",
+    "title": "Choking",
+    "examples": [
+      "person is choking",
+      "can't breathe something stuck in throat",
+      "unable to cough or speak",
+      "choking on vomit"
+    ],
+    "steps": [
+      {
+        "text": "If the patient is choking (unable to cough, not making sounds) use age-appropriate chest thrusts/ abdominal thrusts/back blows.",
+        "page": 26
+      },
+      {
+        "text": "Deliver five abdominal thrusts (see below for modifications for pregnant women).",
+        "page": 155
+      },
+      {
+        "text": "If the obstruction persists, have the person bend at the waist and give five back blows (with the heel of your hand, strike the back between the shoulder blades in the direction towards the head).",
+        "page": 155
+      }
+    ]
+  },
+  {
+    "id": "impaled",
+    "title": "Object stuck in the body",
+    "examples": [
+      "rod stuck in his leg",
+      "glass stuck in the wound",
+      "something is pierced into the body",
+      "should I pull out the object"
+    ],
+    "steps": [
+      {
+        "text": "Stabilize, but do not remove penetrating objects.",
+        "page": 66
+      },
+      {
+        "text": "Apply direct pressure to control active bleeding, or deep wound packing if large or gaping.",
+        "page": 50
+      }
+    ]
+  }
+]

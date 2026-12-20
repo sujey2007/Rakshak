@@ -1,0 +1,8 @@
+[
+  {"id":"H1","name":"District Headquarters Hospital","level":"L2","lat":12.6919,"lon":79.9771,"phone":"108","ct":true,"trauma_surgeon":true,"ortho":true,"blood_bank":true,"icu_beds_free":3,"ot_free":1},
+  {"id":"H2","name":"Govt. Medical College Hospital","level":"L1","lat":12.684,"lon":79.985,"phone":"108","ct":true,"trauma_surgeon":true,"ortho":true,"blood_bank":true,"icu_beds_free":4,"ot_free":2},
+  {"id":"H3","name":"Taluk Hospital","level":"L3","lat":12.51,"lon":79.885,"phone":"108","ct":false,"trauma_surgeon":false,"ortho":true,"blood_bank":true,"icu_beds_free":0,"ot_free":0},
+  {"id":"H4","name":"Primary Health Centre","level":"PHC","lat":12.535,"lon":79.902,"phone":"108","ct":false,"trauma_surgeon":false,"ortho":false,"blood_bank":false,"icu_beds_free":0,"ot_free":0},
+  {"id":"H5","name":"Private Multispeciality Hospital","level":"L2","lat":12.923,"lon":80.127,"phone":"108","ct":true,"trauma_surgeon":true,"ortho":true,"blood_bank":true,"icu_beds_free":2,"ot_free":1},
+  {"id":"H6","name":"Community Health Centre","level":"CHC","lat":12.433,"lon":79.829,"phone":"108","ct":false,"trauma_surgeon":false,"ortho":false,"blood_bank":true,"icu_beds_free":0,"ot_free":0}
+]
