@@ -9,7 +9,15 @@
 **Road Safety Hackathon 2027 · Theme 3: Emergency Care that Saves Crash Victims**
 Developed by Team **Code Titans**: Sujey, Gokul S V, Raghunath Balaji, Balaji
 
-Most road-crash deaths in India happen in the first hour, before the victim reaches a hospital that can treat them. Rakshak helps three people in that hour:
+▶ **[Demo video (1 min 55 s)](https://drive.google.com/file/d/1DnE0mgjo_F8mnixXooyMX2lvLHrundAY/view?usp=sharing)** · 📊 **[Pitch deck (PDF)](docs/Rakshak-Pitch-Deck.pdf)** · 📄 **[Idea description (PDF)](docs/Rakshak-Idea-Description.pdf)** · 🧊 **[3D architecture](https://sujey2007.github.io/Rakshak/architecture-3d.html)**
+
+## Theme and problem
+
+**Theme 3: Emergency Care that Saves Crash Victims.** 1,68,491 people were killed on India's roads in 2022, about 19 every hour; two-wheeler riders (44.5 %) and pedestrians (19.5 %) were the largest groups (MoRTH, *Road Accidents in India 2022*). After a crash, help is often called late (or never, when the rider is alone), the patient is taken to the nearest hospital rather than one that can treat the injury, and the bystander doesn't know what to do or is afraid to help.
+
+## Solution overview
+
+Rakshak helps three people in the golden hour:
 
 - **The bystander** reports the crash in three taps and gets first-aid steps quoted from the WHO manual, with page numbers.
 - **The 108 control room** sees every case on one 60-minute clock.
@@ -17,7 +25,7 @@ Most road-crash deaths in India happen in the first hour, before the victim reac
 
 **Users:** bystanders (mobile app) and the district 108 control room (web dashboard). **Deployed by:** a State Health Department / 108 operator, next to its existing dispatch.
 
-**Jump to:** [How it works](#how-it-works) · [3D architecture](#interactive-3d-architecture) · [Step by step](#step-by-step) · [Screens](#screens) · [Run it](#run-it) · [Results](#results-measured) · [Limitations](#known-limitations)
+**Jump to:** [How it works](#how-it-works) · [3D architecture](#interactive-3d-architecture) · [Step by step](#step-by-step) · [Screens](#screens) · [Setup and run](#setup-and-run) · [Data and components](#data-and-components) · [Results](#results-measured) · [Limitations](#known-limitations) · [Demo and pitch links](#demo-and-pitch-links) · [Team](#team)
 
 ---
 
@@ -262,7 +270,7 @@ Light and dark themes in both apps. Red is kept for emergencies only.
 
 ---
 
-## Run it
+## Setup and run
 
 Node.js 20+ (tested on 22.20).
 
@@ -270,7 +278,7 @@ Node.js 20+ (tested on 22.20).
 # 1. server + dashboard + CPR coach
 cd apps/web
 npm install          # also copies the MediaPipe runtime into public/mediapipe
-npm run ingest       # builds the WHO index (first run downloads a 23 MB model)
+npm run ingest       # rebuilds the WHO index (optional: data/index.json is included)
 npm run dev          # http://localhost:3000  ->  /dashboard , /coach
 
 # 2. bystander app (second terminal)
@@ -280,6 +288,25 @@ npx expo start --web # http://localhost:8081   (or `npx expo start` + Expo Go on
 ```
 
 On a phone, set `EXPO_PUBLIC_API_URL=http://<your-computer-ip>:3000` first.
+
+The embedding model (`apps/web/models/`, 23 MB) is included in the submission ZIP, so the server runs offline. In a fresh git clone it is not committed and downloads once on first run.
+
+---
+
+## Data and components
+
+Software only: it runs on any smartphone and one small server. No extra hardware.
+
+| Item | What it is | Where |
+|---|---|---|
+| WHO-ICRC *Basic Emergency Care* (2018) | Source of every first-aid step, split into **598 passages** with page numbers | `apps/web/data/guidelines/`, index in `apps/web/data/index.json` |
+| First-aid cards | 9 cards; each step is a verbatim sentence from the manual (unit-tested) | `apps/web/data/cards.json` |
+| Hospitals and fleet | **Sample data** for a demo district (Chengalpattu, Tamil Nadu): 6 hospitals with CT, trauma surgeon, blood bank and ICU flags; a demo ambulance fleet | `apps/web/data/hospitals.json`, fleet in `apps/web/src/lib/incidents.ts` |
+| all-MiniLM-L6-v2 (quantised ONNX) | Sentence embeddings for matching typed questions, run on the CPU | `apps/web/models/` |
+| MediaPipe Pose (Tasks Vision) | Body-pose tracking for the CPR coach, runs in the browser | copied to `apps/web/public/mediapipe/` on install |
+| Evaluation sets | Dev and held-out question sets with expected cards | `apps/web/eval/` |
+
+**Rough running cost (our estimate):** about ₹3,000–5,000 a month for a district server; SMS about ₹0.20, only when there is no data; ₹0 for AI. A 3-month district pilot is about ₹1.5–2.5 lakh including hospital data entry and dispatcher training.
 
 Checks: `npm test` (12 unit tests) · `npm run eval` · `npx tsc --noEmit && npx eslint src scripts` in `apps/web`; `npx tsc --noEmit && npx expo lint` in `apps/mobile`.
 
@@ -316,6 +343,25 @@ Median answer time is about 11 ms on a laptop CPU.
 - **Ambulance:** the first free ambulance is assigned, not the closest. Production would use live GPS.
 - **Sample data:** hospitals, capabilities and fleet are a demo district (Chengalpattu, Tamil Nadu). Two demo cases are always shown. Cases are kept in memory.
 - **Not a medical device.** It does not replace calling 108.
+
+## Demo and pitch links
+
+- ▶ **Demo video (1 min 55 s):** [Google Drive](https://drive.google.com/file/d/1DnE0mgjo_F8mnixXooyMX2lvLHrundAY/view?usp=sharing)
+- 📦 **Codebase ZIP:** [Google Drive](https://drive.google.com/file/d/1iCmBPMIquGfVBqAAzsoKAhZ5DceeAloc/view?usp=sharing)
+- 📊 **Pitch deck:** [docs/Rakshak-Pitch-Deck.pdf](docs/Rakshak-Pitch-Deck.pdf)
+- 📄 **Idea description:** [docs/Rakshak-Idea-Description.pdf](docs/Rakshak-Idea-Description.pdf)
+- 🧊 **Interactive 3D architecture:** [sujey2007.github.io/Rakshak/architecture-3d.html](https://sujey2007.github.io/Rakshak/architecture-3d.html)
+
+## Team
+
+**Team Code Titans**
+
+| Member | Built |
+|---|---|
+| **H Sujey** (team lead) | Architecture, server and the AI first-aid search |
+| **Gokul S V** | Bystander mobile app and crash detection |
+| **Raghunath Balaji** | Control-room dashboard and hospital routing |
+| **Balaji** | CPR coach, testing, demo video and pitch |
 
 ## Credits, data and licences
 
