@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { Badge, Banner, Body, Button, Card, Label, Screen } from "@/components/ui";
 import { api, type Answer } from "@/lib/api";
-import { F, useTheme } from "@/lib/theme";
+import { useTheme } from "@/lib/theme";
 import cards from "@/data/cards.json";
 
 const DOC = "WHO-ICRC Basic Emergency Care (2018)";
@@ -67,7 +67,7 @@ export default function Guide() {
             <Pressable key={k.id} onPress={() => { setMsg(null); setShown(fromCard(k.id)); }}
               style={{ paddingHorizontal: 12, height: 36, borderRadius: 18, borderWidth: 1, justifyContent: "center",
                 backgroundColor: on ? c.text : c.surface, borderColor: on ? c.text : c.border }}>
-              <Text style={{ fontFamily: F.displaySemi, color: on ? c.bg : c.text, fontSize: 16 }}>{k.title.split(" — ")[0]}</Text>
+              <Text style={{ color: on ? c.bg : c.text, fontSize: 13, fontWeight: "600" }}>{k.title.split(" — ")[0]}</Text>
             </Pressable>
           );
         })}
@@ -88,14 +88,14 @@ export default function Guide() {
       ) : null}
 
       {shown ? (
-        <Card title={shown.title ?? "From the WHO manual"} right={<Pressable onPress={speak} hitSlop={8}><Text style={{ fontFamily: F.displaySemi, color: c.accent }}>{speaking ? "Stop" : "Read aloud"}</Text></Pressable>}>
+        <Card title={shown.title ?? "From the WHO manual"} right={<Pressable onPress={speak} hitSlop={8}><Text style={{ color: c.accent, fontWeight: "600" }}>{speaking ? "Stop" : "Read aloud"}</Text></Pressable>}>
           {shown.matched ? <View style={{ marginBottom: 10 }}><Badge label={`Matched your question to: ${shown.title ?? "manual search"}`} tone="info" /></View> : null}
           {shown.matched ? <Body muted style={{ marginBottom: 10 }}>Not what you meant? Pick a card above instead.</Body> : null}
           <View style={{ gap: 12 }}>
             {shown.steps.map((s, i) => (
               <View key={i} style={{ flexDirection: "row", gap: 10 }}>
                 <View style={{ width: 24, height: 24, borderRadius: 12, backgroundColor: c.brandSoft, alignItems: "center", justifyContent: "center", marginTop: 1 }}>
-                  <Text style={{ fontFamily: F.display, color: c.brand, fontSize: 15 }}>{i + 1}</Text>
+                  <Text style={{ color: c.brand, fontWeight: "700", fontSize: 12 }}>{i + 1}</Text>
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={{ color: c.text, fontSize: 15, lineHeight: 22 }}>{s.text}</Text>

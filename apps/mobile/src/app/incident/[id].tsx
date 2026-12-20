@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Linking, Text, View } from "react-native";
 import { Badge, Banner, Body, Button, Card, Label, Screen, mono } from "@/components/ui";
 import { api, type HospitalRank, type Incident } from "@/lib/api";
-import { F, useTheme } from "@/lib/theme";
+import { useTheme } from "@/lib/theme";
 
 const STAGES: [keyof Incident["timeline"], string][] = [
   ["detected", "Crash reported"], ["aid_started", "First aid started"], ["ambulance_assigned", "Ambulance assigned"],
@@ -56,7 +56,7 @@ export default function IncidentScreen() {
         <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
           <View style={{ flex: 1 }}>
             <Label style={{ marginBottom: 2 }}>Golden hour used</Label>
-            <Text style={{ color: c.text, fontSize: 56, fontFamily: F.display }}>{mm}:{ss}</Text>
+            <Text style={{ color: c.text, fontSize: 34, fontWeight: "700", fontFamily: mono }}>{mm}:{ss}</Text>
           </View>
           <View style={{ alignItems: "flex-end", gap: 6 }}>
             <Badge label={inc.severity} tone={inc.severity === "critical" ? "crit" : "warn"} />
@@ -74,7 +74,7 @@ export default function IncidentScreen() {
 
       {best ? (
         <Card title="Going to" right={<Badge label={best.level} tone="ok" />}>
-          <Text style={{ fontFamily: F.display, color: c.text, fontSize: 21 }}>{best.name}</Text>
+          <Text style={{ color: c.text, fontSize: 17, fontWeight: "700" }}>{best.name}</Text>
           <Body muted style={{ marginTop: 2 }}>{best.km.toFixed(1)} km · about {best.eta_min} min by road</Body>
           <Body style={{ marginTop: 8 }}>{best.reason}</Body>
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6, marginTop: 10 }}>

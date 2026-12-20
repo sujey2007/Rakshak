@@ -1,20 +1,10 @@
 import Link from "next/link";
 import { Footer, Icon, Logo, ThemeToggle } from "@/components/ui";
-import HeroScene from "@/components/HeroScene";
 import { getRetriever } from "@/lib/rag";
 import { llmAvailable } from "@/lib/llm";
 import styles from "./home.module.css";
 
 export const dynamic = "force-dynamic";
-
-const TOOLS = [
-  { href: "/dashboard", icon: "activity", title: "Control room", who: "For the 108 dispatcher",
-    text: "Every active case on one 60-minute board, a live map, trauma beds and the ambulance fleet." },
-  { href: "/coach", icon: "camera", title: "CPR coach", who: "For the person doing CPR",
-    text: "The camera counts compressions, checks the rate and arm position, and corrects the rescuer out loud." },
-  { href: "http://localhost:8081", icon: "heart", title: "Bystander app", who: "For whoever reaches the crash first", external: true,
-    text: "SOS in three questions, automatic crash detection, first aid quoted from WHO, and a 108 fallback with no network." },
-];
 
 export default function Home() {
   const r = getRetriever();
@@ -22,59 +12,48 @@ export default function Home() {
   return (
     <div className={styles.page}>
       <header className={styles.top}>
-        <Link href="/" className={styles.brand}><Logo /><b>Golden Hour Copilot</b></Link>
-        <nav className={styles.nav}>
-          <Link href="/dashboard">Control room</Link>
-          <Link href="/coach">CPR coach</Link>
+        <div className={styles.brand}><Logo /><b>Rakshak</b></div>
+        <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
+          <Link className="btn" href="/dashboard">Open control room</Link>
           <ThemeToggle />
-        </nav>
+        </div>
       </header>
-      <div className="lane" />
-
-      <section className={styles.hero}>
-        <div className={styles.copy}>
-          <h1>Get a crash victim to the right hospital inside the golden hour.</h1>
-          <p className={styles.lead}>
-            Most road deaths in India happen in the first hour, before the patient reaches a hospital that can treat them.
-            This app covers that hour: the bystander gets cited first-aid steps, the 108 control room watches the clock,
-            and the patient is sent to a hospital with CT, a trauma surgeon and blood, not just the nearest building.
-          </p>
-          <div className={styles.actions}>
-            <Link className="btn danger" href="/dashboard"><Icon name="activity" />Open the control room</Link>
-            <Link className="btn" href="/coach"><Icon name="camera" />Try the CPR coach</Link>
+      <main className={styles.main}>
+        <p className={styles.eyebrow}>Road Safety Hackathon 2027 · Theme 3: Emergency care that saves crash victims</p>
+        <h1 className={styles.h1}>From crash to trauma care inside the golden hour.</h1>
+        <p className={styles.lead}>
+          A bystander app and a control-room dashboard that cut the time between a road crash and the right hospital:
+          automatic crash alerts, first-aid steps cited from WHO guidelines, live camera CPR coaching, routing to a
+          hospital that can actually treat the injury, and a MIST handover sent ahead of the ambulance.
+        </p>
+        <div className={styles.cards}>
+          <Card href="/dashboard" icon="activity" title="Control room dashboard"
+            text="Live incidents, golden-hour board, trauma capacity and fleet, for 108 dispatch and hospitals." />
+          <Card href="/coach" icon="camera" title="Camera CPR coach"
+            text="On-device pose tracking measures compression rate and arm position and corrects the rescuer aloud." />
+          <Card href="http://localhost:8081" icon="heart" title="Bystander app (Expo)"
+            text="SOS, crash detection, cited first aid, hospital routing and handover. Runs on web, Android and iOS." external />
+        </div>
+        <section className={`card ${styles.status}`}>
+          <div className="card-h"><Icon name="file" /><h2>Knowledge base</h2></div>
+          <div className={styles.statusBody}>
+            <div><span className="muted">Indexed passages</span><b className="num">{r.chunks.length}</b></div>
+            <div><span className="muted">Sources</span><b>{docs.join(", ") || "None. Run npm run ingest"}</b></div>
+            <div><span className="muted">Answer mode</span><b>{llmAvailable() ? "LLM, grounded and cited" : "Extractive, verbatim and cited"}</b></div>
           </div>
-          <p className={styles.event}>Road Safety Hackathon 2027 · Theme 3: emergency care that saves crash victims</p>
-        </div>
-        <div className={styles.art}><HeroScene /></div>
-      </section>
-
-      <section className={styles.tools}>
-        {TOOLS.map((t) => (
-          <a key={t.title} className={styles.tool} href={t.href} target={t.external ? "_blank" : undefined} rel="noreferrer">
-            <span className={styles.toolIcon}><Icon name={t.icon} size={22} /></span>
-            <span className={styles.who}>{t.who}</span>
-            <h2>{t.title} <span aria-hidden>→</span></h2>
-            <p>{t.text}</p>
-          </a>
-        ))}
-      </section>
-
-      <section className={styles.facts}>
-        <div>
-          <b className="display">{r.chunks.length || "0"}</b>
-          <span>passages indexed from {docs.join(", ") || "no source yet. Run npm run ingest"}</span>
-        </div>
-        <div>
-          <b className="display">9</b>
-          <span>first-aid cards, every step a word-for-word sentence from the manual with its page number</span>
-        </div>
-        <div>
-          <b className="display">{llmAvailable() ? "LLM" : "0"}</b>
-          <span>{llmAvailable() ? "model rephrases retrieved passages, and every step must cite one" : "words written by an AI. Answers are quoted from the manual, not generated"}</span>
-        </div>
-      </section>
-
+        </section>
+      </main>
       <Footer />
     </div>
+  );
+}
+
+function Card({ href, icon, title, text, external }: { href: string; icon: string; title: string; text: string; external?: boolean }) {
+  return (
+    <a className={`card ${styles.card}`} href={href} target={external ? "_blank" : undefined} rel="noreferrer">
+      <div className={styles.cardIcon}><Icon name={icon} size={18} /></div>
+      <h3>{title}{external && <Icon name="external" size={13} />}</h3>
+      <p>{text}</p>
+    </a>
   );
 }

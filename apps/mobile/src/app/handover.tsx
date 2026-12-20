@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Share, Text, View } from "react-native";
 import { Body, Button, Card, Label, Screen, mono } from "@/components/ui";
 import { api, type Incident } from "@/lib/api";
-import { F, useTheme } from "@/lib/theme";
+import { useTheme } from "@/lib/theme";
 
 /** MIST handover (Mechanism, Injuries, Signs, Treatment): the format ambulance crews and emergency doctors use. */
 export default function Handover() {
@@ -25,7 +25,7 @@ export default function Handover() {
         <View style={{ gap: 12 }}>
           {rows.map(([k, label, v]) => (
             <View key={k} style={{ flexDirection: "row", gap: 12 }}>
-              <Text style={{ fontFamily: F.displayHeavy, width: 22, color: c.brand, fontSize: 20 }}>{k}</Text>
+              <Text style={{ width: 22, color: c.brand, fontWeight: "800", fontSize: 18 }}>{k}</Text>
               <View style={{ flex: 1 }}>
                 <Label style={{ marginBottom: 2 }}>{label}</Label>
                 <Text style={{ color: c.text, fontSize: 15 }}>{v}</Text>

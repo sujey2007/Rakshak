@@ -1,5 +1,5 @@
 /**
- * Client for the Golden Hour Copilot server (apps/web).
+ * Client for the Rakshak server (apps/web).
  * Set EXPO_PUBLIC_API_URL to the server address reachable from the phone, e.g. http://192.168.1.20:3000.
  * Defaults: web -> http://localhost:3000, Android emulator -> http://10.0.2.2:3000.
  */

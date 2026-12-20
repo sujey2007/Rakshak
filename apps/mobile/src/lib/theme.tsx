@@ -6,37 +6,21 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { useColorScheme } from "react-native";
 
-/**
- * Road signage and 108 ambulance livery: signal red for emergencies, road-sign yellow for the golden-hour
- * clock, highway green for "in care". Day is white concrete; night is the same signs on asphalt.
- */
 export const palette = {
   light: {
-    bg: "#efeee9", surface: "#ffffff", surface2: "#f5f4f0", border: "#dedbd2", borderStrong: "#c4c0b5",
-    text: "#16140f", text2: "#45423a", muted: "#77736a",
-    brand: "#d7261e", brandSoft: "#fbe5e2", onBrand: "#ffffff",
-    sign: "#ffc21a", signInk: "#16140f", signSoft: "#fff3cc",
-    accent: "#1a56c4", accentSoft: "#e4ecfb",
-    ok: "#0d7a4c", okSoft: "#e0f1e8", warn: "#b86a00", warnSoft: "#fdf0d8",
+    bg: "#f6f7f9", surface: "#ffffff", surface2: "#f1f3f6", border: "#e3e6eb", borderStrong: "#cfd4dc",
+    text: "#111827", text2: "#374151", muted: "#6b7280",
+    brand: "#c8102e", brandSoft: "#fdecee", onBrand: "#ffffff",
+    accent: "#1d4ed8", accentSoft: "#e8eefc",
+    ok: "#047857", okSoft: "#e6f4ef", warn: "#b45309", warnSoft: "#fdf3e4",
   },
   dark: {
-    bg: "#121210", surface: "#1b1b19", surface2: "#232320", border: "#31302c", borderStrong: "#45433d",
-    text: "#f2f0e9", text2: "#c4c0b5", muted: "#96928a",
-    brand: "#ff4636", brandSoft: "#3a1714", onBrand: "#ffffff",
-    sign: "#ffc21a", signInk: "#16140f", signSoft: "#3a2f0d",
-    accent: "#6d9bff", accentSoft: "#1a2440",
-    ok: "#35c486", okSoft: "#11301f", warn: "#ffb02e", warnSoft: "#3a2a0c",
+    bg: "#0e1116", surface: "#161a21", surface2: "#1d222b", border: "#2a303b", borderStrong: "#3a4250",
+    text: "#f3f4f6", text2: "#d1d5db", muted: "#9aa3b2",
+    brand: "#ef4459", brandSoft: "#3a1820", onBrand: "#ffffff",
+    accent: "#7aa2ff", accentSoft: "#1b2640",
+    ok: "#34d399", okSoft: "#12302a", warn: "#fbbf24", warnSoft: "#33270f",
   },
-};
-
-/** Barlow, a typeface drawn after road-sign lettering. Loaded in app/_layout.tsx. */
-export const F = {
-  body: "Barlow_400Regular",
-  bodyMed: "Barlow_500Medium",
-  bodyBold: "Barlow_600SemiBold",
-  display: "BarlowCondensed_700Bold",
-  displaySemi: "BarlowCondensed_600SemiBold",
-  displayHeavy: "BarlowCondensed_800ExtraBold",
 };
 export type Colors = typeof palette.light;
 type Mode = "system" | "light" | "dark";

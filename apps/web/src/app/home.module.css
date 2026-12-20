@@ -1,46 +1,19 @@
 .page { min-height: 100vh; display: flex; flex-direction: column; }
-.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px max(4vw, 16px);
-  background: var(--surface); }
-.brand { display: flex; align-items: center; gap: 10px; color: var(--text); }
-.brand b { font-family: var(--font-display), sans-serif; font-size: 22px; font-weight: 700; }
-.nav { display: flex; align-items: center; gap: 4px; }
-.nav a { color: var(--text-2); font-family: var(--font-display), sans-serif; font-size: 17px; font-weight: 600; padding: 6px 12px; border-radius: 6px; }
-.nav a:hover { color: var(--text); background: var(--surface-2); }
-
-.hero { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 56px); align-items: center;
-  max-width: 1280px; width: 100%; margin: 0 auto; padding: clamp(28px, 5vw, 64px) max(4vw, 16px); }
-.copy h1 { font-size: clamp(38px, 4.6vw, 60px); line-height: 1.02; font-weight: 800; }
-.lead { margin-top: 18px; font-size: 17px; line-height: 1.6; color: var(--text-2); max-width: 36em; }
-.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
-.actions :global(.btn) { min-height: 46px; padding: 8px 18px; font-size: 18px; }
-.event { margin-top: 22px; font-size: 13.5px; color: var(--muted); }
-.art { border-radius: 10px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(80, 40, 0, 0.45); }
-
-.tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1280px; width: 100%; margin: 0 auto;
-  padding: 0 max(4vw, 16px); }
-.tool { display: block; padding: 24px 24px 26px; color: var(--text); border-top: 4px solid var(--text); background: var(--surface);
-  transition: background 0.15s; }
-.tool + .tool { border-left: 1px solid var(--border); }
-.tool:first-child { border-top-color: var(--brand); }
-.tool:nth-child(2) { border-top-color: var(--sign); }
-.tool:nth-child(3) { border-top-color: var(--ok); }
-.tool:hover { background: var(--surface-2); }
-.tool:hover h2 span { transform: translateX(4px); }
-.toolIcon { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 6px; background: var(--surface-2); color: var(--brand); }
-.who { display: block; margin-top: 14px; font-size: 13.5px; color: var(--muted); }
-.tool h2 { font-size: 28px; font-weight: 700; margin-top: 2px; }
-.tool h2 span { display: inline-block; transition: transform 0.15s; color: var(--brand); }
-.tool p { margin-top: 8px; color: var(--text-2); font-size: 15px; line-height: 1.55; }
-
-.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; max-width: 1280px; width: 100%;
-  margin: 40px auto 24px; padding: 28px max(4vw, 16px); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-.facts div { display: flex; gap: 14px; align-items: baseline; }
-.facts b { font-size: 56px; line-height: 1; font-weight: 800; color: var(--brand); font-variant-numeric: tabular-nums; }
-.facts span { color: var(--text-2); font-size: 15px; }
-
-@media (max-width: 900px) {
-  .hero { grid-template-columns: 1fr; }
-  .tools, .facts { grid-template-columns: 1fr; }
-  .tool + .tool { border-left: 0; }
-  .nav a { display: none; }
-}
+.top { height: 60px; display: flex; align-items: center; justify-content: space-between; padding: 0 32px;
+  border-bottom: 1px solid var(--border); background: var(--surface); }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+.main { flex: 1; max-width: 1040px; margin: 0 auto; padding: 56px 32px 24px; width: 100%; }
+.eyebrow { color: var(--brand); font-weight: 600; font-size: 13px; }
+.h1 { font-size: 40px; line-height: 1.12; letter-spacing: -0.025em; margin-top: 12px; max-width: 760px; font-weight: 650; }
+.lead { color: var(--text-2); font-size: 16.5px; max-width: 720px; margin-top: 16px; line-height: 1.6; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 36px; }
+.card { padding: 18px; color: var(--text); transition: border-color 0.15s; }
+.card:hover { border-color: var(--border-strong); }
+.cardIcon { width: 34px; height: 34px; border-radius: 8px; background: var(--brand-soft); color: var(--brand);
+  display: grid; place-items: center; }
+.card h3 { font-size: 15px; margin-top: 14px; display: flex; gap: 6px; align-items: center; }
+.card p { color: var(--text-2); font-size: 13.5px; margin-top: 6px; line-height: 1.55; }
+.status { margin-top: 24px; }
+.statusBody { display: grid; grid-template-columns: 160px 1fr 1fr; gap: 16px; padding: 14px 16px; }
+.statusBody div { display: flex; flex-direction: column; gap: 2px; font-size: 13.5px; }
+@media (max-width: 800px) { .cards, .statusBody { grid-template-columns: 1fr; } .h1 { font-size: 30px; } }

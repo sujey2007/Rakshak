@@ -22,5 +22,5 @@ export async function getFix(): Promise<Fix> {
 
 /** Plain-text SMS for when there is no data connection: works on any phone network. */
 export function smsBody(f: Fix, what: string) {
-  return `ROAD CRASH. ${what}. Location ${f.lat.toFixed(5)},${f.lon.toFixed(5)} https://maps.google.com/?q=${f.lat.toFixed(5)},${f.lon.toFixed(5)} - sent by Golden Hour Copilot`;
+  return `ROAD CRASH. ${what}. Location ${f.lat.toFixed(5)},${f.lon.toFixed(5)} https://maps.google.com/?q=${f.lat.toFixed(5)},${f.lon.toFixed(5)} - sent by Rakshak`;
 }

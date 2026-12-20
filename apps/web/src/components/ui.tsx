@@ -60,15 +60,12 @@ export function Footer() {
   );
 }
 
-/** Brand mark: a clock face on an emergency-red plate, with the first hour marked in road-sign yellow. */
-export function Logo({ size = 30 }: { size?: number }) {
+export function Logo({ size = 28 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden>
       <rect width="32" height="32" rx="7" fill="var(--brand)" />
-      <circle cx="16" cy="16" r="10" fill="#fff" />
-      <path d="M16 16V6a10 10 0 0 1 8.66 5z" fill="var(--sign)" />
-      <path d="M16 16V9.5M16 16l4.2 2.4" stroke="#16140f" strokeWidth="2.2" strokeLinecap="round" />
-      <circle cx="16" cy="16" r="1.7" fill="#16140f" />
+      <path d="M16 7a9 9 0 1 0 9 9" stroke="#fff" strokeWidth="2.6" fill="none" strokeLinecap="round" />
+      <path d="M16 11v5l3.5 2" stroke="#fff" strokeWidth="2.6" fill="none" strokeLinecap="round" />
     </svg>
   );
 }

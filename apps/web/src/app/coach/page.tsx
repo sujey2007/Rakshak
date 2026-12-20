@@ -22,7 +22,9 @@ export default function Coach() {
   const [beat, setBeat] = useState(true);
   const [voice, setVoice] = useState(true);
   const [secs, setSecs] = useState(0);
-  const incident = typeof window !== "undefined" ? new URLSearchParams(location.search).get("incident") : null;
+  // Read after mount: reading location during render makes the server and client HTML differ (hydration error).
+  const [incident, setIncident] = useState<string | null>(null);
+  useEffect(() => { setIncident(new URLSearchParams(location.search).get("incident")); }, []);
   const lastSpoken = useRef({ text: "", t: 0 });
   const startT = useRef(0);
 
@@ -118,26 +120,13 @@ export default function Coach() {
           <ThemeToggle />
         </div>
       </header>
-      <div className="lane" />
       <main className={styles.main}>
         <div className={`card ${styles.stage}`}>
           <video ref={video} playsInline muted className={styles.video} />
           <canvas ref={canvas} className={styles.canvas} />
           {state !== "running" && (
             <div className={styles.overlay}>
-              <svg width="170" height="110" viewBox="0 0 170 110" aria-hidden>
-                <rect x="0" y="96" width="170" height="6" rx="3" fill="#3a3833" />
-                <rect x="44" y="80" width="92" height="16" rx="8" fill="#5a7fa6" />
-                <rect x="104" y="84" width="40" height="10" rx="5" fill="#2d3550" />
-                <circle cx="36" cy="86" r="10" fill="#c58b62" />
-                <path d="M86 62 92 94 118 94" fill="none" stroke="#2d3550" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M86 62 66 32" stroke="#0d7a4c" strokeWidth="16" strokeLinecap="round" />
-                <path d="M66 32 64 78" stroke="#0d7a4c" strokeWidth="8" strokeLinecap="round" />
-                <rect x="56" y="74" width="16" height="7" rx="3.5" fill="#8a5a3c" />
-                <circle cx="70" cy="16" r="10" fill="#8a5a3c" />
-                <path d="M62 52h-14M62 60h-10" stroke="#ffc21a" strokeWidth="3" strokeLinecap="round" />
-              </svg>
-              <h2>{state === "error" ? "The camera didn't start" : "Hands on the centre of the chest, arms straight."}</h2>
+              <Icon name="camera" size={28} />
               <p>{state === "loading" ? "Starting camera and loading pose model…" : state === "error" ? `Camera unavailable: ${err}` : "Place the phone 1–2 m away, side-on to the rescuer."}</p>
               {state !== "loading" && <button className="btn danger" onClick={start}>Start coaching</button>}
             </div>
@@ -151,7 +140,7 @@ export default function Coach() {
           <div className={`card ${styles.metric}`}>
             <div className={styles.kl}>Compression rate</div>
             <div className={styles.rate} style={{ color: rate === 0 ? "var(--muted)" : inBand ? "var(--ok)" : "var(--warn)" }}>
-              {rate || "—"}<span>per min</span>
+              {rate || "—"}<span>/min</span>
             </div>
             <div className={styles.band}>
               <i style={{ left: `${Math.min(Math.max(((rate || 60) - 60) / 100, 0), 1) * 100}%` }} />
