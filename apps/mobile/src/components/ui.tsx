@@ -76,7 +76,7 @@ export function Footer() {
   const { c } = useTheme();
   return (
     <View style={[s.footer, { borderTopColor: c.border }]}>
-      <Text style={{ color: c.muted, fontSize: 11, textAlign: "center" }}>Built by Code Titans · © 2026 Code Titans. All rights reserved.</Text>
+      <Text style={{ color: c.muted, fontSize: 11, textAlign: "center" }}>Developed by Team Code Titans: Sujey, Gokul S V, Raghunath Balaji, Balaji · © 2026 Code Titans. All rights reserved.</Text>
       <Text style={{ color: c.muted, fontSize: 11, textAlign: "center", marginTop: 2 }}>Not a substitute for emergency services. In India, call 108.</Text>
     </View>
   );

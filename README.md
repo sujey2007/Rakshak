@@ -1,7 +1,7 @@
 # Golden Hour Copilot
 
 **Road Safety Hackathon 2027 · Theme 3: Emergency Care that Saves Crash Victims**
-Team **Code Titans**: H Sujey, Hanan Lawson L R
+Developed by Team **Code Titans**: Sujey, Gokul S V, Raghunath Balaji, Balaji
 
 Most road crash deaths in India happen in the first hour, before the victim reaches a hospital that can treat them.
 Golden Hour Copilot covers that first hour in three ways:
@@ -117,4 +117,4 @@ Held-out 1 was later re-run after changes (80 % / 60 %), but we had seen its que
 - **unpdf** (MIT), **Next.js** (MIT), **React** (MIT), **Expo / React Native** (MIT), **vitest** (MIT), **tsx** (MIT).
 - Crash threshold: J. White, C. Thompson, H. Turner, B. Dougherty, D. C. Schmidt, *WreckWatch: Automatic Traffic Accident Detection and Notification with Smartphones*, Mobile Networks and Applications, 2011.
 
-Built by Code Titans · © 2026 Code Titans. All rights reserved.
+Developed by Team Code Titans (Sujey, Gokul S V, Raghunath Balaji, Balaji) · © 2026 Code Titans. All rights reserved.

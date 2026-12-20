@@ -55,7 +55,7 @@ export function ThemeToggle() {
 export function Footer() {
   return (
     <div className="footer">
-      Built by <b>Code Titans</b> · © 2026 Code Titans. All rights reserved.
+      Developed by Team <b>Code Titans</b>: Sujey, Gokul S V, Raghunath Balaji, Balaji · © 2026 Code Titans. All rights reserved.
     </div>
   );
 }
